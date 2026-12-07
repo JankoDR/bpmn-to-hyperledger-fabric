@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Defs_ValidNestedAnd" targetNamespace="urn:runtime-validation:test">
+  <bpmn:process id="ValidNestedAnd" isExecutable="false">
+    <bpmn:startEvent id="S" />
+    <bpmn:parallelGateway id="P" />
+    <bpmn:task id="A" />
+    <bpmn:parallelGateway id="Q" />
+    <bpmn:task id="B" />
+    <bpmn:task id="C" />
+    <bpmn:parallelGateway id="K" />
+    <bpmn:parallelGateway id="J" />
+    <bpmn:task id="D" />
+    <bpmn:endEvent id="E" />
+    <bpmn:sequenceFlow id="F1" sourceRef="S" targetRef="P" />
+    <bpmn:sequenceFlow id="F2" sourceRef="P" targetRef="A" />
+    <bpmn:sequenceFlow id="F3" sourceRef="P" targetRef="Q" />
+    <bpmn:sequenceFlow id="F4" sourceRef="Q" targetRef="B" />
+    <bpmn:sequenceFlow id="F5" sourceRef="Q" targetRef="C" />
+    <bpmn:sequenceFlow id="F6" sourceRef="B" targetRef="K" />
+    <bpmn:sequenceFlow id="F7" sourceRef="C" targetRef="K" />
+    <bpmn:sequenceFlow id="F8" sourceRef="K" targetRef="J" />
+    <bpmn:sequenceFlow id="F9" sourceRef="A" targetRef="J" />
+    <bpmn:sequenceFlow id="F10" sourceRef="J" targetRef="D" />
+    <bpmn:sequenceFlow id="F11" sourceRef="D" targetRef="E" />
+  </bpmn:process>
+</bpmn:definitions>

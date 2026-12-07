@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Defs_Ar038-no-end" targetNamespace="urn:validation:test">
+  <bpmn:process id="Ar038-no-end" isExecutable="false">
+    <bpmn:startEvent id="S" />
+    <bpmn:task id="T" />
+    <bpmn:endEvent id="E" />
+    <bpmn:exclusiveGateway id="X" />
+    <bpmn:task id="D" />
+    <bpmn:sequenceFlow id="F1" sourceRef="S" targetRef="T" />
+    <bpmn:sequenceFlow id="F2" sourceRef="T" targetRef="X" />
+    <bpmn:sequenceFlow id="F3" sourceRef="X" targetRef="E" />
+    <bpmn:sequenceFlow id="F4" sourceRef="X" targetRef="D" />
+  </bpmn:process>
+</bpmn:definitions>

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Defs_ValidXorInsideAnd" targetNamespace="urn:runtime-validation:test">
+  <bpmn:process id="ValidXorInsideAnd" isExecutable="false">
+    <bpmn:startEvent id="S" />
+    <bpmn:parallelGateway id="P" />
+    <bpmn:task id="A" />
+    <bpmn:exclusiveGateway id="X" />
+    <bpmn:task id="B" />
+    <bpmn:task id="C" />
+    <bpmn:exclusiveGateway id="M" />
+    <bpmn:parallelGateway id="J" />
+    <bpmn:task id="D" />
+    <bpmn:endEvent id="E" />
+    <bpmn:sequenceFlow id="F1" sourceRef="S" targetRef="P" />
+    <bpmn:sequenceFlow id="F2" sourceRef="P" targetRef="A" />
+    <bpmn:sequenceFlow id="F3" sourceRef="P" targetRef="X" />
+    <bpmn:sequenceFlow id="F4" sourceRef="X" targetRef="B">
+      <bpmn:conditionExpression>flag</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F5" sourceRef="X" targetRef="C">
+      <bpmn:conditionExpression>not(flag)</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F6" sourceRef="B" targetRef="M" />
+    <bpmn:sequenceFlow id="F7" sourceRef="C" targetRef="M" />
+    <bpmn:sequenceFlow id="F8" sourceRef="M" targetRef="J" />
+    <bpmn:sequenceFlow id="F9" sourceRef="A" targetRef="J" />
+    <bpmn:sequenceFlow id="F10" sourceRef="J" targetRef="D" />
+    <bpmn:sequenceFlow id="F11" sourceRef="D" targetRef="E" />
+  </bpmn:process>
+</bpmn:definitions>

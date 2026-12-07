@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Defs_PotentialCorrelatedChoices" targetNamespace="urn:runtime-validation:test">
+  <bpmn:process id="PotentialCorrelatedChoices" isExecutable="false">
+    <bpmn:startEvent id="S" />
+    <bpmn:parallelGateway id="P" />
+    <bpmn:exclusiveGateway id="X" />
+    <bpmn:exclusiveGateway id="Y" />
+    <bpmn:task id="A" />
+    <bpmn:task id="B" />
+    <bpmn:task id="C" />
+    <bpmn:task id="D" />
+    <bpmn:exclusiveGateway id="M" />
+    <bpmn:endEvent id="E1" />
+    <bpmn:endEvent id="E2" />
+    <bpmn:endEvent id="E3" />
+    <bpmn:sequenceFlow id="F1" sourceRef="S" targetRef="P" />
+    <bpmn:sequenceFlow id="F2" sourceRef="P" targetRef="X" />
+    <bpmn:sequenceFlow id="F3" sourceRef="P" targetRef="Y" />
+    <bpmn:sequenceFlow id="F4" sourceRef="X" targetRef="A">
+      <bpmn:conditionExpression>flag</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F5" sourceRef="X" targetRef="B">
+      <bpmn:conditionExpression>not(flag)</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F6" sourceRef="Y" targetRef="C">
+      <bpmn:conditionExpression>not(flag)</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F7" sourceRef="Y" targetRef="D">
+      <bpmn:conditionExpression>flag</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F8" sourceRef="A" targetRef="M" />
+    <bpmn:sequenceFlow id="F9" sourceRef="C" targetRef="M" />
+    <bpmn:sequenceFlow id="F10" sourceRef="M" targetRef="E1" />
+    <bpmn:sequenceFlow id="F11" sourceRef="B" targetRef="E2" />
+    <bpmn:sequenceFlow id="F12" sourceRef="D" targetRef="E3" />
+  </bpmn:process>
+</bpmn:definitions>
