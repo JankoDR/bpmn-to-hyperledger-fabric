@@ -133,9 +133,9 @@ cd $GITROOT/hyperledgerfabric/fabric-samples/test-network
 ./network.sh down
 ```
 
-## Test smart contract kredit05_log
+## Test smart contract Ar006_log
 
-Test the generated smart contract `kredit05_log` by following the steps in the scripts in the `hyperledgerfabric` directory. You can run them one by one to see the deployment and testing process.
+Test the generated smart contract `Ar006_log` by following the steps in the scripts in the `hyperledgerfabric` directory. You can run them one by one to see the deployment and testing process.
 
 ```bash
 GITROOT=$(git rev-parse --show-toplevel)
