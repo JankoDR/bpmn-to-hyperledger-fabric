@@ -142,13 +142,13 @@ GITROOT=$(git rev-parse --show-toplevel)
 cd $GITROOT/hyperledgerfabric
 ```
 
-Test the generated smart contract by running the following scripts in order:
+Test the generated smart contract by running the following scripts in order (example for Ar006.bpmn):
 
 ```bash
-./20-prepare-kredit05.sh
-./30-deploy-kredit05.sh
-./40-verify-kredit05.sh
-./50-happy-path-kredit05.sh
+./20-prepare-Ar006.sh
+./30-deploy-AR006.sh
+./40-verify-Ar006.sh
+./50-happy-path-Ar006.sh
 ```
 
 You can shutdown the server after testing with the following command:
