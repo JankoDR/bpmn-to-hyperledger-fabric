@@ -1,0 +1,29 @@
+/mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc
+[0;34mUsing organization 1[0m
+== verify one alternative path for ar009_alternative_1796507004 ==
+== create process: TN01 ==
+[34m2026-12-05 22:43:27.034 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [92dae09f22090de9bba7404721f400d7a831e3932e198e4617e9f749c3dc1bce] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:43:27.034 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [92dae09f22090de9bba7404721f400d7a831e3932e198e4617e9f749c3dc1bce] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:43:27.034 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TN01\"],\"processId\":\"ar009_alternative_1796507004\",\"joinArrivals\":{},\"completedTaskIds\":[]}" 
+{"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar009_alternative_1796507004","joinArrivals":{},"completedTaskIds":[]}
+== complete TN01: activate TN02 ==
+[34m2026-12-05 22:43:29.739 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [25fba76095989d2af84a040d84158aa0babbc9dc119c5f08aacab81e83c86661] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:43:29.739 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [25fba76095989d2af84a040d84158aa0babbc9dc119c5f08aacab81e83c86661] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:43:29.740 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{\"isYes\":\"false\",\"isLarger\":\"true\",\"isSmaller\":\"false\"},\"activeNodeIds\":[\"TN02\"],\"processId\":\"ar009_alternative_1796507004\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\"]}" 
+{"ended":false,"metadata":{"isYes":"false","isLarger":"true","isSmaller":"false"},"activeNodeIds":["TN02"],"processId":"ar009_alternative_1796507004","joinArrivals":{},"completedTaskIds":["TN01"]}
+== complete TN02: activate TN05 ==
+[34m2026-12-05 22:43:32.446 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [06326bdea450eaf45622abaeac090131b9f0f18e0dd59f8207bd54a56523caed] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:43:32.446 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [06326bdea450eaf45622abaeac090131b9f0f18e0dd59f8207bd54a56523caed] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:43:32.447 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{\"isYes\":\"false\",\"isLarger\":\"true\",\"isSmaller\":\"false\"},\"activeNodeIds\":[\"TN05\"],\"processId\":\"ar009_alternative_1796507004\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\",\"TN02\"]}" 
+{"ended":false,"metadata":{"isYes":"false","isLarger":"true","isSmaller":"false"},"activeNodeIds":["TN05"],"processId":"ar009_alternative_1796507004","joinArrivals":{},"completedTaskIds":["TN01","TN02"]}
+== complete TN05: reach End01 ==
+[34m2026-12-05 22:43:35.148 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [a50d4292ae143acd954d456a691a5554ca9988db69d3fd9d773cd8a3ba2144dd] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:43:35.149 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [a50d4292ae143acd954d456a691a5554ca9988db69d3fd9d773cd8a3ba2144dd] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:43:35.149 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":true,\"metadata\":{\"isYes\":\"false\",\"isLarger\":\"true\",\"isSmaller\":\"false\"},\"activeNodeIds\":[\"End01\"],\"processId\":\"ar009_alternative_1796507004\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\",\"TN02\",\"TN05\"]}" 
+
+== final process state ==
+{"ended":true,"metadata":{"isYes":"false","isLarger":"true","isSmaller":"false"},"activeNodeIds":["End01"],"processId":"ar009_alternative_1796507004","joinArrivals":{},"completedTaskIds":["TN01","TN02","TN05"]}
+
+== is process at end? ==
+true
+PASS: Ar009 alternative path completed (ar009_alternative_1796507004).

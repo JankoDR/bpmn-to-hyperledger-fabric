@@ -1,0 +1,65 @@
+/mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc
+[0;34mUsing organization 1[0m
+== verify AND-join synchronization for ar006_synchronization_1796504566_42030 ==
+[34m2026-12-05 22:02:48.984 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [14b0c36dde3caa86eab00ff9d50b4867b298bb193e96df5f117d5fd0413155a2] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:02:48.984 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [14b0c36dde3caa86eab00ff9d50b4867b298bb193e96df5f117d5fd0413155a2] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:02:48.985 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TA01\"],\"processId\":\"ar006_synchronization_1796504566_42030\",\"joinArrivals\":{},\"completedTaskIds\":[]}" 
+== initial state: expected active TA01 ==
+{"ended":false,"metadata":{},"activeNodeIds":["TA01"],"processId":"ar006_synchronization_1796504566_42030","joinArrivals":{},"completedTaskIds":[]}
+PASS: process state matches expected checkpoint
+IsAtEnd: false (expected: false)
+[34m2026-12-05 22:02:52.076 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [5da3233c7c5fd629cc1e5ab9872f3fe0b53927ec9bebdcf5a0d1e40fd50c3958] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:02:52.076 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [5da3233c7c5fd629cc1e5ab9872f3fe0b53927ec9bebdcf5a0d1e40fd50c3958] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:02:52.078 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TA02\",\"TA03\",\"TA04\"],\"processId\":\"ar006_synchronization_1796504566_42030\",\"joinArrivals\":{},\"completedTaskIds\":[\"TA01\"]}" 
+== after PGW01: expected active TA02, TA03, TA04 ==
+{"ended":false,"metadata":{},"activeNodeIds":["TA02","TA03","TA04"],"processId":"ar006_synchronization_1796504566_42030","joinArrivals":{},"completedTaskIds":["TA01"]}
+PASS: process state matches expected checkpoint
+IsAtEnd: false (expected: false)
+[34m2026-12-05 22:02:55.150 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [ef9de800735a986f6d046af1f18c0d93ba5f7cd7909f6d3585d48c86a6ad95b0] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:02:55.150 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [ef9de800735a986f6d046af1f18c0d93ba5f7cd7909f6d3585d48c86a6ad95b0] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:02:55.151 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TA03\",\"TA04\"],\"processId\":\"ar006_synchronization_1796504566_42030\",\"joinArrivals\":{\"PGW02\":[\"TA02\"]},\"completedTaskIds\":[\"TA01\",\"TA02\"]}" 
+== PGW02: one of three branches completed ==
+{"ended":false,"metadata":{},"activeNodeIds":["TA03","TA04"],"processId":"ar006_synchronization_1796504566_42030","joinArrivals":{"PGW02":["TA02"]},"completedTaskIds":["TA01","TA02"]}
+PASS: process state matches expected checkpoint
+IsAtEnd: false (expected: false)
+== attempting premature completion of TA05 ==
+Error: endorsement failure during invoke. response: status:500 message:"Task is not enabled: TA05" 
+PASS: TA05 rejected and process state unchanged
+== attempting premature completion of TA06 ==
+Error: endorsement failure during invoke. response: status:500 message:"Task is not enabled: TA06" 
+PASS: TA06 rejected and process state unchanged
+[34m2026-12-05 22:03:00.315 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [aa01f05a8bc4c8520a6f2cbce06cbcbfd29980a499aeeeec26ca29958908aa28] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:03:00.315 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [aa01f05a8bc4c8520a6f2cbce06cbcbfd29980a499aeeeec26ca29958908aa28] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:03:00.316 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TA04\"],\"processId\":\"ar006_synchronization_1796504566_42030\",\"joinArrivals\":{\"PGW02\":[\"TA02\",\"TA03\"]},\"completedTaskIds\":[\"TA01\",\"TA02\",\"TA03\"]}" 
+== PGW02: two of three branches completed ==
+{"ended":false,"metadata":{},"activeNodeIds":["TA04"],"processId":"ar006_synchronization_1796504566_42030","joinArrivals":{"PGW02":["TA02","TA03"]},"completedTaskIds":["TA01","TA02","TA03"]}
+PASS: process state matches expected checkpoint
+IsAtEnd: false (expected: false)
+== attempting premature completion of TA05 ==
+Error: endorsement failure during invoke. response: status:500 message:"Task is not enabled: TA05" 
+PASS: TA05 rejected and process state unchanged
+== attempting premature completion of TA06 ==
+Error: endorsement failure during invoke. response: status:500 message:"Task is not enabled: TA06" 
+PASS: TA06 rejected and process state unchanged
+[34m2026-12-05 22:03:05.435 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [6fb75ee600abfe815f4d83fdfe4eaa765410f5c950307ceeacb03d58ed663a21] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:03:05.437 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [6fb75ee600abfe815f4d83fdfe4eaa765410f5c950307ceeacb03d58ed663a21] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:03:05.437 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TA05\",\"TA06\"],\"processId\":\"ar006_synchronization_1796504566_42030\",\"joinArrivals\":{},\"completedTaskIds\":[\"TA01\",\"TA02\",\"TA03\",\"TA04\"]}" 
+== PGW02 synchronized; PGW03: expected active TA05, TA06 ==
+{"ended":false,"metadata":{},"activeNodeIds":["TA05","TA06"],"processId":"ar006_synchronization_1796504566_42030","joinArrivals":{},"completedTaskIds":["TA01","TA02","TA03","TA04"]}
+PASS: process state matches expected checkpoint
+IsAtEnd: false (expected: false)
+[34m2026-12-05 22:03:08.521 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [88a85bd584409a9d0a5b15fe5853b0e24b27bbb9c12b3761c7cdb7eab2387872] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:03:08.521 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [88a85bd584409a9d0a5b15fe5853b0e24b27bbb9c12b3761c7cdb7eab2387872] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:03:08.522 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TA06\"],\"processId\":\"ar006_synchronization_1796504566_42030\",\"joinArrivals\":{\"PGW04\":[\"TA05\"]},\"completedTaskIds\":[\"TA01\",\"TA02\",\"TA03\",\"TA04\",\"TA05\"]}" 
+== PGW04: one of two branches completed; expected active TA06 ==
+{"ended":false,"metadata":{},"activeNodeIds":["TA06"],"processId":"ar006_synchronization_1796504566_42030","joinArrivals":{"PGW04":["TA05"]},"completedTaskIds":["TA01","TA02","TA03","TA04","TA05"]}
+PASS: process state matches expected checkpoint
+IsAtEnd: false (expected: false)
+[34m2026-12-05 22:03:11.586 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [9d9641f8f7beaac5670341ba14796fafc1405ba129a675bd4d67268f8be91199] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:03:11.586 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [9d9641f8f7beaac5670341ba14796fafc1405ba129a675bd4d67268f8be91199] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:03:11.587 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":true,\"metadata\":{},\"activeNodeIds\":[\"Event_End\"],\"processId\":\"ar006_synchronization_1796504566_42030\",\"joinArrivals\":{},\"completedTaskIds\":[\"TA01\",\"TA02\",\"TA03\",\"TA04\",\"TA05\",\"TA06\"]}" 
+== PGW04 synchronized: final process state ==
+{"ended":true,"metadata":{},"activeNodeIds":["Event_End"],"processId":"ar006_synchronization_1796504566_42030","joinArrivals":{},"completedTaskIds":["TA01","TA02","TA03","TA04","TA05","TA06"]}
+PASS: process state matches expected checkpoint
+IsAtEnd: true (expected: true)
+== PASS: PGW02 and PGW04 synchronization checks completed ==

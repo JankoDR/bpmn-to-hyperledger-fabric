@@ -1,0 +1,11 @@
+/mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc
+[0;34mUsing organization 1[0m
+== committed chaincodes on mychannel ==
+Committed chaincode definitions on channel 'mychannel':
+Name: ar007, Version: 1.0, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc
+
+== create and read one process instance (ar007_p1_1796505450) ==
+[34m2026-12-05 22:17:33.463 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [852eac3dfafe5ff9e99920d2336e4c79323e7a176f0c730bde1b553c23cd5409] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:17:33.465 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [852eac3dfafe5ff9e99920d2336e4c79323e7a176f0c730bde1b553c23cd5409] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:17:33.466 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TN01\"],\"processId\":\"ar007_p1_1796505450\",\"joinArrivals\":{},\"completedTaskIds\":[]}" 
+{"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar007_p1_1796505450","joinArrivals":{},"completedTaskIds":[]}

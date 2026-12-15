@@ -1,0 +1,21 @@
+/mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc
+[0;34mUsing organization 1[0m
+== verify one happy path for ar007_happy_1796505478 ==
+[34m2026-12-05 22:18:01.233 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [27bad631a3b762eff9247927b11e4d952ffa0be5216199780596c5e71a6853e6] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:18:01.235 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [27bad631a3b762eff9247927b11e4d952ffa0be5216199780596c5e71a6853e6] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:18:01.235 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TN01\"],\"processId\":\"ar007_happy_1796505478\",\"joinArrivals\":{},\"completedTaskIds\":[]}" 
+[34m2026-12-05 22:18:03.626 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [a8c0a51f125d9fb4347e75d99053b6853c2db8c7f6d9c1b41409758c77210411] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:18:03.627 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [a8c0a51f125d9fb4347e75d99053b6853c2db8c7f6d9c1b41409758c77210411] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:18:03.628 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{\"isYes\":\"true\",\"isNo\":\"false\"},\"activeNodeIds\":[\"TN02\"],\"processId\":\"ar007_happy_1796505478\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\"]}" 
+[34m2026-12-05 22:18:06.018 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [53fba002a521ec565aca95f08e06e743e59032f6aef0440bfe07ea82cbe4bb38] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:18:06.016 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [53fba002a521ec565aca95f08e06e743e59032f6aef0440bfe07ea82cbe4bb38] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:18:06.019 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{\"isYes\":\"true\",\"isNo\":\"false\"},\"activeNodeIds\":[\"TN04\"],\"processId\":\"ar007_happy_1796505478\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\",\"TN02\"]}" 
+[34m2026-12-05 22:18:08.433 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [1ca777e05d3bf301435a8fd04e2eda1eecda0b884a981a51fcb0be9771bcd429] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:18:08.436 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [1ca777e05d3bf301435a8fd04e2eda1eecda0b884a981a51fcb0be9771bcd429] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:18:08.436 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":true,\"metadata\":{\"isYes\":\"true\",\"isNo\":\"false\"},\"activeNodeIds\":[\"End1\"],\"processId\":\"ar007_happy_1796505478\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\",\"TN02\",\"TN04\"]}" 
+
+== final process state ==
+{"ended":true,"metadata":{"isYes":"true","isNo":"false"},"activeNodeIds":["End1"],"processId":"ar007_happy_1796505478","joinArrivals":{},"completedTaskIds":["TN01","TN02","TN04"]}
+
+== is process at end? ==
+true

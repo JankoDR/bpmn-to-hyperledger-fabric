@@ -1,0 +1,61 @@
+/mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc
+[0;34mUsing organization 1[0m
+== verify concurrent path for ar009_concurrent_1796507052255850627 ==
+[34m2026-12-05 22:44:14.649 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [48949daf901276175260945ecbc754c6703baece3b91dd574fe9f772b635480c] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:44:14.649 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [48949daf901276175260945ecbc754c6703baece3b91dd574fe9f772b635480c] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:44:14.650 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TN01\"],\"processId\":\"ar009_concurrent_1796507052255850627\",\"joinArrivals\":{},\"completedTaskIds\":[]}" 
+PASS: enabled activities = ['TN01']
+{"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar009_concurrent_1796507052255850627","joinArrivals":{},"completedTaskIds":[]}
+[34m2026-12-05 22:44:17.759 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [5bea99ddb3a79f77ac1c02af579269fa851660c672c1d27496b34619a00358ab] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:44:17.759 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [5bea99ddb3a79f77ac1c02af579269fa851660c672c1d27496b34619a00358ab] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:44:17.760 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{\"isYes\":\"true\",\"isLarger\":\"false\",\"isSmaller\":\"true\"},\"activeNodeIds\":[\"TN06\",\"TN03\",\"TN07\"],\"processId\":\"ar009_concurrent_1796507052255850627\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\"]}" 
+PASS: enabled activities = ['TN06', 'TN03', 'TN07']
+{"ended":false,"metadata":{"isYes":"true","isLarger":"false","isSmaller":"true"},"activeNodeIds":["TN06","TN03","TN07"],"processId":"ar009_concurrent_1796507052255850627","joinArrivals":{},"completedTaskIds":["TN01"]}
+Concurrent invocation logs: /mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc/hyperledgerfabric/concurrent-logs/ar009_concurrent_1796507052255850627/run.XRPNc9
+== release concurrent workers == 2026-12-05T21:44:18.522677970Z
+== TN03 initial submission: rc=1 ==
+START TN03 2026-12-05T21:44:18.544838890Z
+[34m2026-12-05 22:44:20.890 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [0355ddd7438df0bf93c121d572b48d9493eb322b15962524199412061acaec75] committed with status (MVCC_READ_CONFLICT) at localhost:9051
+[34m2026-12-05 22:44:20.893 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [0355ddd7438df0bf93c121d572b48d9493eb322b15962524199412061acaec75] committed with status (MVCC_READ_CONFLICT) at localhost:7051
+Error: transaction invalidated with status (MVCC_READ_CONFLICT) - proposal response: <nil>
+FINISH TN03 2026-12-05T21:44:20.906094161Z rc=1
+== TN06 initial submission: rc=1 ==
+START TN06 2026-12-05T21:44:18.544838869Z
+[34m2026-12-05 22:44:20.891 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [6705a72f7152fde9cfad009deca2e6b485d487ec097b7982be5113db6b1f3224] committed with status (MVCC_READ_CONFLICT) at localhost:9051
+[34m2026-12-05 22:44:20.893 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [6705a72f7152fde9cfad009deca2e6b485d487ec097b7982be5113db6b1f3224] committed with status (MVCC_READ_CONFLICT) at localhost:7051
+Error: transaction invalidated with status (MVCC_READ_CONFLICT) - proposal response: <nil>
+FINISH TN06 2026-12-05T21:44:20.902535443Z rc=1
+== TN07 initial submission: rc=0 ==
+START TN07 2026-12-05T21:44:18.545693626Z
+[34m2026-12-05 22:44:20.890 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [f346a203aafcf196b2508f4941b801ad5ad990aa2484eff09426f31255be0c1e] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:44:20.893 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [f346a203aafcf196b2508f4941b801ad5ad990aa2484eff09426f31255be0c1e] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:44:20.894 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{\"isYes\":\"true\",\"isLarger\":\"false\",\"isSmaller\":\"true\"},\"activeNodeIds\":[\"TN06\",\"TN03\"],\"processId\":\"ar009_concurrent_1796507052255850627\",\"joinArrivals\":{\"GWE04\":[\"TN07\"]},\"completedTaskIds\":[\"TN01\",\"TN07\"]}" 
+FINISH TN07 2026-12-05T21:44:20.914232252Z rc=0
+OBSERVED: TN03 MVCC_READ_CONFLICT
+OBSERVED: TN06 MVCC_READ_CONFLICT
+Initial successful submissions: 1
+Initial MVCC conflicts: 2
+PASS: enabled activities = ['TN06', 'TN03']
+{"ended":false,"metadata":{"isYes":"true","isLarger":"false","isSmaller":"true"},"activeNodeIds":["TN06","TN03"],"processId":"ar009_concurrent_1796507052255850627","joinArrivals":{"GWE04":["TN07"]},"completedTaskIds":["TN01","TN07"]}
+== retry TN03 ==
+[34m2026-12-05 22:44:24.001 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [d0d3cc4817609433c4fa4c26a101d6fd55f7b2473ada572d957b2d7bc4f04bd2] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:44:24.003 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [d0d3cc4817609433c4fa4c26a101d6fd55f7b2473ada572d957b2d7bc4f04bd2] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:44:24.003 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{\"isYes\":\"true\",\"isLarger\":\"false\",\"isSmaller\":\"true\"},\"activeNodeIds\":[\"TN06\"],\"processId\":\"ar009_concurrent_1796507052255850627\",\"joinArrivals\":{\"GWE04\":[\"TN07\",\"TN03\"]},\"completedTaskIds\":[\"TN01\",\"TN07\",\"TN03\"]}" 
+PASS: enabled activities = ['TN06']
+{"ended":false,"metadata":{"isYes":"true","isLarger":"false","isSmaller":"true"},"activeNodeIds":["TN06"],"processId":"ar009_concurrent_1796507052255850627","joinArrivals":{"GWE04":["TN07","TN03"]},"completedTaskIds":["TN01","TN07","TN03"]}
+== retry TN06 ==
+[34m2026-12-05 22:44:27.079 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [70ceb1b820b0c943f3567967e1d15f417991d99304559628f7221ba9fdd24824] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:44:27.079 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [70ceb1b820b0c943f3567967e1d15f417991d99304559628f7221ba9fdd24824] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:44:27.080 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{\"isYes\":\"true\",\"isLarger\":\"false\",\"isSmaller\":\"true\"},\"activeNodeIds\":[\"TN04\"],\"processId\":\"ar009_concurrent_1796507052255850627\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\",\"TN07\",\"TN03\",\"TN06\"]}" 
+PASS: enabled activities = ['TN04']
+{"ended":false,"metadata":{"isYes":"true","isLarger":"false","isSmaller":"true"},"activeNodeIds":["TN04"],"processId":"ar009_concurrent_1796507052255850627","joinArrivals":{},"completedTaskIds":["TN01","TN07","TN03","TN06"]}
+PASS: enabled activities = ['TN04']
+[34m2026-12-05 22:44:30.523 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [8dbd0877c7e1c0bb4479d2d316e9ee0257fd8dc1f4c3af594fdb19fe185a119d] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:44:30.525 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [8dbd0877c7e1c0bb4479d2d316e9ee0257fd8dc1f4c3af594fdb19fe185a119d] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:44:30.526 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":true,\"metadata\":{\"isYes\":\"true\",\"isLarger\":\"false\",\"isSmaller\":\"true\"},\"activeNodeIds\":[\"End01\"],\"processId\":\"ar009_concurrent_1796507052255850627\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\",\"TN07\",\"TN03\",\"TN06\",\"TN04\"]}" 
+PASS: enabled activities = []
+== final process state ==
+{"ended":true,"metadata":{"isYes":"true","isLarger":"false","isSmaller":"true"},"activeNodeIds":["End01"],"processId":"ar009_concurrent_1796507052255850627","joinArrivals":{},"completedTaskIds":["TN01","TN07","TN03","TN06","TN04"]}
+== is process at end? ==
+true
+PASS: Ar009 concurrent path completed (ar009_concurrent_1796507052255850627).

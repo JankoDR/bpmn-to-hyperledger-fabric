@@ -1,0 +1,37 @@
+/mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc
+[0;34mUsing organization 1[0m
+== verify parallel no path for ar009_parallel_no_1796556846 ==
+[34m2026-12-06 12:34:09.125 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [85ffe0125f89cae5180ffa5d7dfe14bdd14656fdbcb6d9c0999bd7f3d7bdc4cf] committed with status (VALID) at localhost:7051
+[34m2026-12-06 12:34:09.125 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [85ffe0125f89cae5180ffa5d7dfe14bdd14656fdbcb6d9c0999bd7f3d7bdc4cf] committed with status (VALID) at localhost:9051
+[34m2026-12-06 12:34:09.126 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TN01\"],\"processId\":\"ar009_parallel_no_1796556846\",\"joinArrivals\":{},\"completedTaskIds\":[]}" 
+PASS: enabled activities = ['TN01']
+{"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar009_parallel_no_1796556846","joinArrivals":{},"completedTaskIds":[]}
+[34m2026-12-06 12:34:12.272 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [f8937b8271d8b71a596dd43274e84e166533378097b9240179bdc1ecccdb655c] committed with status (VALID) at localhost:9051
+[34m2026-12-06 12:34:12.274 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [f8937b8271d8b71a596dd43274e84e166533378097b9240179bdc1ecccdb655c] committed with status (VALID) at localhost:7051
+[34m2026-12-06 12:34:12.274 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{\"isYes\":\"false\",\"isLarger\":\"false\",\"isSmaller\":\"true\"},\"activeNodeIds\":[\"TN06\",\"TN03\",\"TN07\"],\"processId\":\"ar009_parallel_no_1796556846\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\"]}" 
+PASS: enabled activities = ['TN06', 'TN03', 'TN07']
+{"ended":false,"metadata":{"isYes":"false","isLarger":"false","isSmaller":"true"},"activeNodeIds":["TN06","TN03","TN07"],"processId":"ar009_parallel_no_1796556846","joinArrivals":{},"completedTaskIds":["TN01"]}
+[34m2026-12-06 12:34:15.331 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [d04fb765e8f2e760add0fbda010930a9576e3c839f06ec051c45d96d3c4dc098] committed with status (VALID) at localhost:9051
+[34m2026-12-06 12:34:15.333 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [d04fb765e8f2e760add0fbda010930a9576e3c839f06ec051c45d96d3c4dc098] committed with status (VALID) at localhost:7051
+[34m2026-12-06 12:34:15.333 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{\"isYes\":\"false\",\"isLarger\":\"false\",\"isSmaller\":\"true\"},\"activeNodeIds\":[\"TN06\",\"TN07\"],\"processId\":\"ar009_parallel_no_1796556846\",\"joinArrivals\":{\"GWE04\":[\"TN03\"]},\"completedTaskIds\":[\"TN01\",\"TN03\"]}" 
+PASS: enabled activities = ['TN06', 'TN07']
+{"ended":false,"metadata":{"isYes":"false","isLarger":"false","isSmaller":"true"},"activeNodeIds":["TN06","TN07"],"processId":"ar009_parallel_no_1796556846","joinArrivals":{"GWE04":["TN03"]},"completedTaskIds":["TN01","TN03"]}
+[34m2026-12-06 12:34:18.385 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [8b2988804e258670e0569dd3741a67e0111de3af58d38e3f85722e0b7ae4f0d4] committed with status (VALID) at localhost:9051
+[34m2026-12-06 12:34:18.385 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [8b2988804e258670e0569dd3741a67e0111de3af58d38e3f85722e0b7ae4f0d4] committed with status (VALID) at localhost:7051
+[34m2026-12-06 12:34:18.385 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{\"isYes\":\"false\",\"isLarger\":\"false\",\"isSmaller\":\"true\"},\"activeNodeIds\":[\"TN07\"],\"processId\":\"ar009_parallel_no_1796556846\",\"joinArrivals\":{\"GWE04\":[\"TN03\",\"TN06\"]},\"completedTaskIds\":[\"TN01\",\"TN03\",\"TN06\"]}" 
+PASS: enabled activities = ['TN07']
+{"ended":false,"metadata":{"isYes":"false","isLarger":"false","isSmaller":"true"},"activeNodeIds":["TN07"],"processId":"ar009_parallel_no_1796556846","joinArrivals":{"GWE04":["TN03","TN06"]},"completedTaskIds":["TN01","TN03","TN06"]}
+[34m2026-12-06 12:34:21.436 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [0568a3c5f7a270c4ea7b62efa7cd093539fe9c6ec60d90ef9b47e739e63274d8] committed with status (VALID) at localhost:9051
+[34m2026-12-06 12:34:21.436 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [0568a3c5f7a270c4ea7b62efa7cd093539fe9c6ec60d90ef9b47e739e63274d8] committed with status (VALID) at localhost:7051
+[34m2026-12-06 12:34:21.437 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{\"isYes\":\"false\",\"isLarger\":\"false\",\"isSmaller\":\"true\"},\"activeNodeIds\":[\"TN05\"],\"processId\":\"ar009_parallel_no_1796556846\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\",\"TN03\",\"TN06\",\"TN07\"]}" 
+PASS: enabled activities = ['TN05']
+{"ended":false,"metadata":{"isYes":"false","isLarger":"false","isSmaller":"true"},"activeNodeIds":["TN05"],"processId":"ar009_parallel_no_1796556846","joinArrivals":{},"completedTaskIds":["TN01","TN03","TN06","TN07"]}
+[34m2026-12-06 12:34:24.507 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [41aed38fe5a5d7a38fad265e5f794bb3008c997a06c7f9ea3fe7db92f26399cd] committed with status (VALID) at localhost:9051
+[34m2026-12-06 12:34:24.508 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [41aed38fe5a5d7a38fad265e5f794bb3008c997a06c7f9ea3fe7db92f26399cd] committed with status (VALID) at localhost:7051
+[34m2026-12-06 12:34:24.509 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":true,\"metadata\":{\"isYes\":\"false\",\"isLarger\":\"false\",\"isSmaller\":\"true\"},\"activeNodeIds\":[\"End01\"],\"processId\":\"ar009_parallel_no_1796556846\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\",\"TN03\",\"TN06\",\"TN07\",\"TN05\"]}" 
+PASS: enabled activities = []
+== final process state ==
+{"ended":true,"metadata":{"isYes":"false","isLarger":"false","isSmaller":"true"},"activeNodeIds":["End01"],"processId":"ar009_parallel_no_1796556846","joinArrivals":{},"completedTaskIds":["TN01","TN03","TN06","TN07","TN05"]}
+== is process at end? ==
+true
+PASS: Ar009 parallel no path completed (ar009_parallel_no_1796556846).

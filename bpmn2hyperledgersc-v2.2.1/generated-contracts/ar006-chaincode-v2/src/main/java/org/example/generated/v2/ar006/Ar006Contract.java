@@ -352,7 +352,10 @@ public class Ar006Contract implements ContractInterface {
         }
 
         if (selectedFlow == null && outgoingFlows.size() == 1) {
-            selectedFlow = outgoingFlows.get(0);
+            String soleFlow = outgoingFlows.get(0);
+            if (!FLOW_CONDITION_VAR.containsKey(soleFlow)) {
+                selectedFlow = soleFlow;
+            }
         }
 
         if (selectedFlow == null) {

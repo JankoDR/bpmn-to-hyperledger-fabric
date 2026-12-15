@@ -242,9 +242,14 @@ public class ProcessSimulationHarness {
                 selectedFlowId = gateway.getDefaultFlowId();
             }
 
-            if (selectedFlowId == null && outgoing.size() == 1) {
-                selectedFlowId = outgoing.get(0).getId();
-            }
+	    if (selectedFlowId == null && outgoing.size() == 1) {
+	        BpmnFlow onlyFlow = outgoing.get(0);
+	        String condition = onlyFlow.getConditionExpression();
+
+	        if (condition == null || condition.isBlank()) {
+	           selectedFlowId = onlyFlow.getId();
+	        }
+	    }
 
             if (selectedFlowId == null) {
                 throw new IllegalStateException("No route selected at exclusive gateway " + gateway.getId());

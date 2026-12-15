@@ -1,0 +1,85 @@
+/mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc
+[0;34mUsing organization 1[0m
+== verify invalid execution paths for ar006_invalid_1796504740_42473 ==
+[34m2026-12-05 22:05:42.660 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [e129c5b539e026ef4641ac2e08025455d74448aa44a3b144e59e66d8dae70330] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:05:42.660 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [e129c5b539e026ef4641ac2e08025455d74448aa44a3b144e59e66d8dae70330] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:05:42.661 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TA01\"],\"processId\":\"ar006_invalid_1796504740_42473\",\"joinArrivals\":{},\"completedTaskIds\":[]}" 
+== initial state: expected active TA01 ==
+{"ended":false,"metadata":{},"activeNodeIds":["TA01"],"processId":"ar006_invalid_1796504740_42473","joinArrivals":{},"completedTaskIds":[]}
+PASS: process state matches expected checkpoint
+IsAtEnd: false (expected: false)
+== T01: task before initial activity: attempting completion of TA04 ==
+Error: endorsement failure during invoke. response: status:500 message:"Task is not enabled: TA04" 
+IsAtEnd: false (expected: false)
+PASS: TA04 rejected and process state unchanged
+[34m2026-12-05 22:05:47.144 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [9e1607e196ca3673da8a95ea46bbbd519392a03ab9e44046acc1a9a99fd58930] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:05:47.144 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [9e1607e196ca3673da8a95ea46bbbd519392a03ab9e44046acc1a9a99fd58930] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:05:47.145 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TA02\",\"TA03\",\"TA04\"],\"processId\":\"ar006_invalid_1796504740_42473\",\"joinArrivals\":{},\"completedTaskIds\":[\"TA01\"]}" 
+== after PGW01: expected active TA02, TA03, TA04 ==
+{"ended":false,"metadata":{},"activeNodeIds":["TA02","TA03","TA04"],"processId":"ar006_invalid_1796504740_42473","joinArrivals":{},"completedTaskIds":["TA01"]}
+PASS: process state matches expected checkpoint
+IsAtEnd: false (expected: false)
+[34m2026-12-05 22:05:50.259 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [854d27cfb9be92690632238f7d17cf9f926eb4e37d1209de4238c8e08735124b] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:05:50.259 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [854d27cfb9be92690632238f7d17cf9f926eb4e37d1209de4238c8e08735124b] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:05:50.260 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TA03\",\"TA04\"],\"processId\":\"ar006_invalid_1796504740_42473\",\"joinArrivals\":{\"PGW02\":[\"TA02\"]},\"completedTaskIds\":[\"TA01\",\"TA02\"]}" 
+== PGW02: one of three branches completed ==
+{"ended":false,"metadata":{},"activeNodeIds":["TA03","TA04"],"processId":"ar006_invalid_1796504740_42473","joinArrivals":{"PGW02":["TA02"]},"completedTaskIds":["TA01","TA02"]}
+PASS: process state matches expected checkpoint
+IsAtEnd: false (expected: false)
+== T02: repeated completion of TA02: attempting completion of TA02 ==
+Error: endorsement failure during invoke. response: status:500 message:"Task is not enabled: TA02" 
+IsAtEnd: false (expected: false)
+PASS: TA02 rejected and process state unchanged
+== T03: downstream task before PGW02 synchronization: attempting completion of TA05 ==
+Error: endorsement failure during invoke. response: status:500 message:"Task is not enabled: TA05" 
+IsAtEnd: false (expected: false)
+PASS: TA05 rejected and process state unchanged
+[34m2026-12-05 22:05:56.209 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [4df7552d81d8d4c3cc3243a8065b3e62a34fbfed4680c59102d7df980e7cf8df] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:05:56.209 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [4df7552d81d8d4c3cc3243a8065b3e62a34fbfed4680c59102d7df980e7cf8df] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:05:56.210 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TA04\"],\"processId\":\"ar006_invalid_1796504740_42473\",\"joinArrivals\":{\"PGW02\":[\"TA02\",\"TA03\"]},\"completedTaskIds\":[\"TA01\",\"TA02\",\"TA03\"]}" 
+== PGW02: two of three branches completed ==
+{"ended":false,"metadata":{},"activeNodeIds":["TA04"],"processId":"ar006_invalid_1796504740_42473","joinArrivals":{"PGW02":["TA02","TA03"]},"completedTaskIds":["TA01","TA02","TA03"]}
+PASS: process state matches expected checkpoint
+IsAtEnd: false (expected: false)
+== T04: downstream task while PGW02 still waits: attempting completion of TA06 ==
+Error: endorsement failure during invoke. response: status:500 message:"Task is not enabled: TA06" 
+IsAtEnd: false (expected: false)
+PASS: TA06 rejected and process state unchanged
+[34m2026-12-05 22:06:00.708 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [1fbb1a6ce7f2db590125920c026ec8c53f4367e51ea47c5aff0c3c35ccd7ee86] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:06:00.708 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [1fbb1a6ce7f2db590125920c026ec8c53f4367e51ea47c5aff0c3c35ccd7ee86] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:06:00.710 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TA05\",\"TA06\"],\"processId\":\"ar006_invalid_1796504740_42473\",\"joinArrivals\":{},\"completedTaskIds\":[\"TA01\",\"TA02\",\"TA03\",\"TA04\"]}" 
+== PGW02 synchronized; PGW03: expected active TA05, TA06 ==
+{"ended":false,"metadata":{},"activeNodeIds":["TA05","TA06"],"processId":"ar006_invalid_1796504740_42473","joinArrivals":{},"completedTaskIds":["TA01","TA02","TA03","TA04"]}
+PASS: process state matches expected checkpoint
+IsAtEnd: false (expected: false)
+[34m2026-12-05 22:06:03.802 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [55272d5a5f59a5f559a989d552c0522624ba8fbfee0f1716d07664b934c89a4c] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:06:03.802 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [55272d5a5f59a5f559a989d552c0522624ba8fbfee0f1716d07664b934c89a4c] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:06:03.803 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TA06\"],\"processId\":\"ar006_invalid_1796504740_42473\",\"joinArrivals\":{\"PGW04\":[\"TA05\"]},\"completedTaskIds\":[\"TA01\",\"TA02\",\"TA03\",\"TA04\",\"TA05\"]}" 
+== PGW04: one of two branches completed; expected active TA06 ==
+{"ended":false,"metadata":{},"activeNodeIds":["TA06"],"processId":"ar006_invalid_1796504740_42473","joinArrivals":{"PGW04":["TA05"]},"completedTaskIds":["TA01","TA02","TA03","TA04","TA05"]}
+PASS: process state matches expected checkpoint
+IsAtEnd: false (expected: false)
+== T05: repeated completion in second parallel block: attempting completion of TA05 ==
+Error: endorsement failure during invoke. response: status:500 message:"Task is not enabled: TA05" 
+IsAtEnd: false (expected: false)
+PASS: TA05 rejected and process state unchanged
+[34m2026-12-05 22:06:08.300 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [41847b02cbfc556eb537028d25922e6cc9e26983bd3e23db6ec0e0409836adde] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:06:08.300 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [41847b02cbfc556eb537028d25922e6cc9e26983bd3e23db6ec0e0409836adde] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:06:08.300 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":true,\"metadata\":{},\"activeNodeIds\":[\"Event_End\"],\"processId\":\"ar006_invalid_1796504740_42473\",\"joinArrivals\":{},\"completedTaskIds\":[\"TA01\",\"TA02\",\"TA03\",\"TA04\",\"TA05\",\"TA06\"]}" 
+== PGW04 synchronized: final process state ==
+{"ended":true,"metadata":{},"activeNodeIds":["Event_End"],"processId":"ar006_invalid_1796504740_42473","joinArrivals":{},"completedTaskIds":["TA01","TA02","TA03","TA04","TA05","TA06"]}
+PASS: process state matches expected checkpoint
+IsAtEnd: true (expected: true)
+== T06: completion after process termination: attempting completion of TA06 ==
+Error: endorsement failure during invoke. response: status:500 message:"Task is not enabled: TA06" 
+IsAtEnd: true (expected: true)
+PASS: TA06 rejected and process state unchanged
+== T07: restart of activity after process termination: attempting completion of TA01 ==
+Error: endorsement failure during invoke. response: status:500 message:"Task is not enabled: TA01" 
+IsAtEnd: true (expected: true)
+PASS: TA01 rejected and process state unchanged
+== final state after all invalid attempts ==
+{"ended":true,"metadata":{},"activeNodeIds":["Event_End"],"processId":"ar006_invalid_1796504740_42473","joinArrivals":{},"completedTaskIds":["TA01","TA02","TA03","TA04","TA05","TA06"]}
+PASS: process state matches expected checkpoint
+IsAtEnd: true (expected: true)
+== PASS: all seven invalid activity attempts rejected; process completed normally ==
