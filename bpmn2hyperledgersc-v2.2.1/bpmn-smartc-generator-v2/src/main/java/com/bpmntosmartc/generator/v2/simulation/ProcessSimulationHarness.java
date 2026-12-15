@@ -1,9 +1,5 @@
 package com.bpmntosmartc.generator.v2.simulation;
 
-import com.bpmntosmartc.generator.v2.model.BpmnFlow;
-import com.bpmntosmartc.generator.v2.model.BpmnNode;
-import com.bpmntosmartc.generator.v2.model.BpmnNodeType;
-import com.bpmntosmartc.generator.v2.model.BpmnProcessModel;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -15,6 +11,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import com.bpmntosmartc.generator.v2.model.BpmnFlow;
+import com.bpmntosmartc.generator.v2.model.BpmnNode;
+import com.bpmntosmartc.generator.v2.model.BpmnNodeType;
+import com.bpmntosmartc.generator.v2.model.BpmnProcessModel;
 
 public class ProcessSimulationHarness {
     private static final Pattern COND_TRUE = Pattern.compile("^=?\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*$");
@@ -242,14 +243,14 @@ public class ProcessSimulationHarness {
                 selectedFlowId = gateway.getDefaultFlowId();
             }
 
-	    if (selectedFlowId == null && outgoing.size() == 1) {
-	        BpmnFlow onlyFlow = outgoing.get(0);
-	        String condition = onlyFlow.getConditionExpression();
+            if (selectedFlowId == null && outgoing.size() == 1) {
+	            BpmnFlow onlyFlow = outgoing.get(0);
+	            String condition = onlyFlow.getConditionExpression();
 
-	        if (condition == null || condition.isBlank()) {
-	           selectedFlowId = onlyFlow.getId();
-	        }
-	    }
+	            if (condition == null || condition.isBlank()) {
+	            selectedFlowId = onlyFlow.getId();
+	            }
+             }
 
             if (selectedFlowId == null) {
                 throw new IllegalStateException("No route selected at exclusive gateway " + gateway.getId());

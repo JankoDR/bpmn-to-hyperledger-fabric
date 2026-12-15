@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Defs_Ar035-xor-and" targetNamespace="urn:validation:test">
+  <bpmn:process id="Ar035-xor-and" isExecutable="false">
+    <bpmn:startEvent id="S" />
+    <bpmn:exclusiveGateway id="X" />
+    <bpmn:task id="A" />
+    <bpmn:task id="B" />
+    <bpmn:parallelGateway id="J" />
+    <bpmn:endEvent id="E" />
+    <bpmn:sequenceFlow id="F1" sourceRef="S" targetRef="X" />
+    <bpmn:sequenceFlow id="F2" sourceRef="X" targetRef="A">
+      <bpmn:conditionExpression>flag</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F3" sourceRef="X" targetRef="B">
+      <bpmn:conditionExpression>not(flag)</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F4" sourceRef="A" targetRef="J" />
+    <bpmn:sequenceFlow id="F5" sourceRef="B" targetRef="J" />
+    <bpmn:sequenceFlow id="F6" sourceRef="J" targetRef="E" />
+  </bpmn:process>
+</bpmn:definitions>

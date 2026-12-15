@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Defs_Ar036-cycle" targetNamespace="urn:validation:test">
+  <bpmn:process id="Ar036-cycle" isExecutable="false">
+    <bpmn:startEvent id="S" />
+    <bpmn:exclusiveGateway id="M" />
+    <bpmn:task id="T" />
+    <bpmn:exclusiveGateway id="X" />
+    <bpmn:endEvent id="E" />
+    <bpmn:sequenceFlow id="F1" sourceRef="S" targetRef="M" />
+    <bpmn:sequenceFlow id="F2" sourceRef="M" targetRef="T" />
+    <bpmn:sequenceFlow id="F3" sourceRef="T" targetRef="X" />
+    <bpmn:sequenceFlow id="F4" sourceRef="X" targetRef="M" />
+    <bpmn:sequenceFlow id="F5" sourceRef="X" targetRef="E" />
+  </bpmn:process>
+</bpmn:definitions>

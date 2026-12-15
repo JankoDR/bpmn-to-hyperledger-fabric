@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Defs_Ar039-invalid-and" targetNamespace="urn:validation:test">
+  <bpmn:process id="Ar039-invalid-and" isExecutable="false">
+    <bpmn:startEvent id="S" />
+    <bpmn:parallelGateway id="G" />
+    <bpmn:endEvent id="E" />
+    <bpmn:sequenceFlow id="F1" sourceRef="S" targetRef="G" />
+    <bpmn:sequenceFlow id="F2" sourceRef="G" targetRef="E" />
+  </bpmn:process>
+</bpmn:definitions>

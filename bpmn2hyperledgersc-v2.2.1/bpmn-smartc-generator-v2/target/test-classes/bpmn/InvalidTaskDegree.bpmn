@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Defs_InvalidTaskDegree" targetNamespace="urn:validation:test">
+  <bpmn:process id="InvalidTaskDegree" isExecutable="false">
+    <bpmn:startEvent id="S" />
+    <bpmn:task id="T" />
+    <bpmn:endEvent id="E" />
+    <bpmn:endEvent id="E2" />
+    <bpmn:sequenceFlow id="F1" sourceRef="S" targetRef="T" />
+    <bpmn:sequenceFlow id="F2" sourceRef="T" targetRef="E" />
+    <bpmn:sequenceFlow id="F3" sourceRef="T" targetRef="E2" />
+  </bpmn:process>
+</bpmn:definitions>

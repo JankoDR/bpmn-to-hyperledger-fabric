@@ -1,10 +1,5 @@
 package com.bpmntosmartc.generator.v2.codegen;
 
-import com.bpmntosmartc.generator.v2.model.BpmnFlow;
-import com.bpmntosmartc.generator.v2.model.BpmnNode;
-import com.bpmntosmartc.generator.v2.model.BpmnNodeType;
-import com.bpmntosmartc.generator.v2.model.BpmnProcessModel;
-import com.bpmntosmartc.generator.v2.util.NameUtils;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -14,6 +9,12 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import com.bpmntosmartc.generator.v2.model.BpmnFlow;
+import com.bpmntosmartc.generator.v2.model.BpmnNode;
+import com.bpmntosmartc.generator.v2.model.BpmnNodeType;
+import com.bpmntosmartc.generator.v2.model.BpmnProcessModel;
+import com.bpmntosmartc.generator.v2.util.NameUtils;
 
 public class FabricContractProjectGeneratorV2 {
     private static final Pattern COND_TRUE = Pattern.compile("^=?\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*$");
@@ -356,7 +357,10 @@ public class FabricContractProjectGeneratorV2 {
         line(sb, "        }");
         line(sb, "");
         line(sb, "        if (selectedFlow == null && outgoingFlows.size() == 1) {");
-        line(sb, "            selectedFlow = outgoingFlows.get(0);");
+        line(sb, "            String soleFlow = outgoingFlows.get(0);");
+        line(sb, "            if (!FLOW_CONDITION_VAR.containsKey(soleFlow)) {");
+        line(sb, "              selectedFlow = soleFlow;");
+        line(sb, "            }");
         line(sb, "        }");
         line(sb, "");
         line(sb, "        if (selectedFlow == null) {");

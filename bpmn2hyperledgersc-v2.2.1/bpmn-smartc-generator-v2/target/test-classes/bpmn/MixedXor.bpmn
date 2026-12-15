@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Defs_MixedXor" targetNamespace="urn:validation:test">
+  <bpmn:process id="MixedXor" isExecutable="false">
+    <bpmn:startEvent id="S" />
+    <bpmn:parallelGateway id="P" />
+    <bpmn:task id="A" />
+    <bpmn:task id="B" />
+    <bpmn:exclusiveGateway id="X" />
+    <bpmn:endEvent id="E" />
+    <bpmn:endEvent id="E2" />
+    <bpmn:sequenceFlow id="F1" sourceRef="S" targetRef="P" />
+    <bpmn:sequenceFlow id="F2" sourceRef="P" targetRef="A" />
+    <bpmn:sequenceFlow id="F3" sourceRef="P" targetRef="B" />
+    <bpmn:sequenceFlow id="F4" sourceRef="A" targetRef="X" />
+    <bpmn:sequenceFlow id="F5" sourceRef="B" targetRef="X" />
+    <bpmn:sequenceFlow id="F6" sourceRef="X" targetRef="E" />
+    <bpmn:sequenceFlow id="F7" sourceRef="X" targetRef="E2" />
+  </bpmn:process>
+</bpmn:definitions>
