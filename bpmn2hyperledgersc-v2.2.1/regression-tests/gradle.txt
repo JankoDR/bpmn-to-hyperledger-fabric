@@ -1,4 +1,0 @@
-janko@V230JH:/mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc/generated-contracts-v2.2.1/Ar035-chaincode-v2$ ./gradlew test --tests '*ProcessStateSerializationTest'
-
-BUILD SUCCESSFUL in 6s
-3 actionable tasks: 3 executed

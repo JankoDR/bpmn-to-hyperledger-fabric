@@ -1,6 +1,6 @@
 # Generated Chaincode V2
 
-Generated from BPMN process: `Ar034` (`Process_zyh6zx7`)
+Generated from BPMN process: `Ar035` (`Process_zyh6zx7`)
 
 ## Build
 
@@ -22,7 +22,7 @@ Generated baseline tests cover process creation, persisted state reads, and vali
 
 ## Contract
 
-- Contract class: `org.example.generated.v2.ar035.Ar034Contract`
+- Contract class: `org.example.generated.v2.ar035.Ar035Contract`
 - Artifact id: `ar035-chaincode-v2`
 
 The generated contract includes one submit transaction per BPMN task plus generic `CompleteActivity`.

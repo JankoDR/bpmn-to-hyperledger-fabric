@@ -1,0 +1,32 @@
+[0;34mUsing organization 1[0m
+== Ar035 | invalid-input ==
+Channel: mychannel | Chaincode: ar035 | Process ID: ar035_invalid-input_1797440072712397005_5216
+== Committed chaincode definition ==
+Committed chaincode definition for chaincode 'ar035' on channel 'mychannel':
+Version: 1.0, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true]
+
+== Step 1: CreateProcess -> TN01 ==
+[34m2026-12-16 17:54:35.698 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [dd9c182b074e02ea01cc64a483d5b075be5501cb7f4cd63097aee7e3a36fa58d] committed with status (VALID) at localhost:7051
+[34m2026-12-16 17:54:35.698 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [dd9c182b074e02ea01cc64a483d5b075be5501cb7f4cd63097aee7e3a36fa58d] committed with status (VALID) at localhost:9051
+[34m2026-12-16 17:54:35.698 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TN01\"],\"processId\":\"ar035_invalid-input_1797440072712397005_5216\",\"joinArrivals\":{},\"completedTaskIds\":[]}" 
+Observed state: {"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar035_invalid-input_1797440072712397005_5216","joinArrivals":{},"completedTaskIds":[]}
+PASS: Process initialized
+Observed IsAtEnd: false
+PASS: IsAtEnd == false
+
+== Step 2: Attempt CompleteActivity TN01, isApproved=abc ==
+State before rejection: {"activeNodeIds":["TN01"],"completedTaskIds":[],"ended":false,"joinArrivals":{},"metadata":{},"processId":"ar035_invalid-input_1797440072712397005_5216"}
+Error: endorsement failure during invoke. response: status:500 message:"Invalid Boolean value for isApproved: abc" 
+Invoke CLI exit code: 1
+PASS: expected chaincode rejection: Invalid Boolean value for isApproved: abc
+State after rejection: {"activeNodeIds":["TN01"],"completedTaskIds":[],"ended":false,"joinArrivals":{},"metadata":{},"processId":"ar035_invalid-input_1797440072712397005_5216"}
+PASS: committed process state unchanged
+Observed state: {"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar035_invalid-input_1797440072712397005_5216","joinArrivals":{},"completedTaskIds":[]}
+PASS: TN01 remains active; invalid metadata was not persisted
+Observed IsAtEnd: false
+PASS: IsAtEnd == false
+
+PASS: INVALID-INPUT
+Expected result: invalid Boolean input rejected
+Invoke attempts: 2 (1 successful, 1 rejected); read-only queries excluded
+Process ID: ar035_invalid-input_1797440072712397005_5216

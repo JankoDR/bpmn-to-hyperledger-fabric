@@ -14,7 +14,7 @@ import org.hyperledger.fabric.shim.ChaincodeStub;
 
 class StrictBooleanInputTest {
     private boolean parse(String value) throws Throwable {
-        Method method = Ar034Contract.class.getDeclaredMethod("parseBoolean", String.class, String.class);
+        Method method = Ar035Contract.class.getDeclaredMethod("parseBoolean", String.class, String.class);
         method.setAccessible(true);
         try {
             return (Boolean) method.invoke(null, "flag", value);
@@ -40,9 +40,9 @@ class StrictBooleanInputTest {
 
     @Test
     void jsonBooleanAndStringAliasesAreRead() throws Exception {
-        Method method = Ar034Contract.class.getDeclaredMethod("parseMetadata", String.class);
+        Method method = Ar035Contract.class.getDeclaredMethod("parseMetadata", String.class);
         method.setAccessible(true);
-        Object contract = Ar034Contract.class.getDeclaredConstructor().newInstance();
+        Object contract = Ar035Contract.class.getDeclaredConstructor().newInstance();
         java.util.Map<?, ?> metadata = (java.util.Map<?, ?>) method.invoke(contract,
             "{\"a\":true,\"b\":false,\"c\":\"on\"}");
         assertEquals("true", metadata.get("a"));
@@ -63,7 +63,7 @@ class StrictBooleanInputTest {
     }
     @Test
     void rejectsInvalidOrMissingBooleanWithoutLedgerWrite() {
-        Ar034Contract contract = new Ar034Contract();
+        Ar035Contract contract = new Ar035Contract();
         ChaincodeStub stub = mock(ChaincodeStub.class);
         Context ctx = mock(Context.class);
         when(ctx.getStub()).thenReturn(stub);
@@ -72,7 +72,7 @@ class StrictBooleanInputTest {
         state.getActiveNodeIds().add("TN01");
         String original = new Genson().serialize(state);
         when(stub.getStringState("PROC_V2_boolean-test")).thenReturn(original);
-        String variable = "false";
+        String variable = "isApproved";
         for (String payload : new String[]{
                 new Genson().serialize(java.util.Map.of(variable, "INVALID")),
                 new Genson().serialize(java.util.Map.of(variable, "")),

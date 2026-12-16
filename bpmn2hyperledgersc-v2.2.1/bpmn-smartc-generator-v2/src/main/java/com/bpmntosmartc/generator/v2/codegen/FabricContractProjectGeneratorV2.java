@@ -359,7 +359,7 @@ public class FabricContractProjectGeneratorV2 {
         line(sb, "        if (selectedFlow == null && outgoingFlows.size() == 1) {");
         line(sb, "            String soleFlow = outgoingFlows.get(0);");
         line(sb, "            if (!FLOW_CONDITION_VAR.containsKey(soleFlow)) {");
-        line(sb, "              selectedFlow = soleFlow;");
+        line(sb, "               selectedFlow = soleFlow;");
         line(sb, "            }");
         line(sb, "        }");
         line(sb, "");

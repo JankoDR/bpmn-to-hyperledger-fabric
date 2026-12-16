@@ -1,0 +1,38 @@
+[0;34mUsing organization 1[0m
+== Ar035 | happy-path ==
+Channel: mychannel | Chaincode: ar035 | Process ID: ar035_happy-path_1797439922846242604_4354
+== Committed chaincode definition ==
+Committed chaincode definition for chaincode 'ar035' on channel 'mychannel':
+Version: 1.0, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true]
+
+== Step 1: CreateProcess -> TN01 ==
+[34m2026-12-16 17:52:05.917 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [3c2b99f39c45d1359f8afa74afb195ce08ccac794f37ef29cba6fcc56dfd1038] committed with status (VALID) at localhost:7051
+[34m2026-12-16 17:52:05.917 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [3c2b99f39c45d1359f8afa74afb195ce08ccac794f37ef29cba6fcc56dfd1038] committed with status (VALID) at localhost:9051
+[34m2026-12-16 17:52:05.918 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TN01\"],\"processId\":\"ar035_happy-path_1797439922846242604_4354\",\"joinArrivals\":{},\"completedTaskIds\":[]}" 
+Observed state: {"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar035_happy-path_1797439922846242604_4354","joinArrivals":{},"completedTaskIds":[]}
+PASS: Process initialized
+Observed IsAtEnd: false
+PASS: IsAtEnd == false
+
+== Step 2: CompleteActivity TN01, isApproved=true ==
+[34m2026-12-16 17:52:09.508 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [718e1e17d70ec3cc7c2c1c1a1cacb7de8605968c30286311dc88e89a7e6ab568] committed with status (VALID) at localhost:7051
+[34m2026-12-16 17:52:09.508 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [718e1e17d70ec3cc7c2c1c1a1cacb7de8605968c30286311dc88e89a7e6ab568] committed with status (VALID) at localhost:9051
+[34m2026-12-16 17:52:09.509 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{\"isApproved\":\"true\"},\"activeNodeIds\":[\"TN02\"],\"processId\":\"ar035_happy-path_1797439922846242604_4354\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\"]}" 
+Observed state: {"ended":false,"metadata":{"isApproved":"true"},"activeNodeIds":["TN02"],"processId":"ar035_happy-path_1797439922846242604_4354","joinArrivals":{},"completedTaskIds":["TN01"]}
+PASS: GW01 routed via Flow_C to TN02
+Observed IsAtEnd: false
+PASS: IsAtEnd == false
+
+== Step 3: CompleteActivity TN02 -> End01 ==
+[34m2026-12-16 17:52:13.037 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [294db3c4387a8833e966a9d9c2e73700b5119b7a96c485028adf73a89a48ed96] committed with status (VALID) at localhost:7051
+[34m2026-12-16 17:52:13.038 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [294db3c4387a8833e966a9d9c2e73700b5119b7a96c485028adf73a89a48ed96] committed with status (VALID) at localhost:9051
+[34m2026-12-16 17:52:13.038 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":true,\"metadata\":{\"isApproved\":\"true\"},\"activeNodeIds\":[\"End01\"],\"processId\":\"ar035_happy-path_1797439922846242604_4354\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\",\"TN02\"]}" 
+Observed state: {"ended":true,"metadata":{"isApproved":"true"},"activeNodeIds":["End01"],"processId":"ar035_happy-path_1797439922846242604_4354","joinArrivals":{},"completedTaskIds":["TN01","TN02"]}
+PASS: Process reached End01
+Observed IsAtEnd: true
+PASS: IsAtEnd == true
+
+PASS: HAPPY-PATH
+Expected trace: StartEvent_1 -> TN01 -> GW01 -> TN02 -> End01
+Successful submitted transactions: 3 (CreateProcess + 2 CompleteActivity)
+Process ID: ar035_happy-path_1797439922846242604_4354

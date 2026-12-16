@@ -1,0 +1,5 @@
+START TN07 2026-12-05T21:44:18.545693626Z
+[34m2026-12-05 22:44:20.890 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [f346a203aafcf196b2508f4941b801ad5ad990aa2484eff09426f31255be0c1e] committed with status (VALID) at localhost:9051
+[34m2026-12-05 22:44:20.893 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [f346a203aafcf196b2508f4941b801ad5ad990aa2484eff09426f31255be0c1e] committed with status (VALID) at localhost:7051
+[34m2026-12-05 22:44:20.894 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{\"isYes\":\"true\",\"isLarger\":\"false\",\"isSmaller\":\"true\"},\"activeNodeIds\":[\"TN06\",\"TN03\"],\"processId\":\"ar009_concurrent_1796507052255850627\",\"joinArrivals\":{\"GWE04\":[\"TN07\"]},\"completedTaskIds\":[\"TN01\",\"TN07\"]}" 
+FINISH TN07 2026-12-05T21:44:20.914232252Z rc=0

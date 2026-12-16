@@ -1,0 +1,5 @@
+START TN07 2026-12-13T18:33:10.138268620Z
+[34m2026-12-13 19:33:12.500 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [4c6cee1b5bc7a4f4426083d1c4aa088723696430aad8556c9cfa6e4c48c94af9] committed with status (MVCC_READ_CONFLICT) at localhost:9051
+[34m2026-12-13 19:33:12.502 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [4c6cee1b5bc7a4f4426083d1c4aa088723696430aad8556c9cfa6e4c48c94af9] committed with status (MVCC_READ_CONFLICT) at localhost:7051
+Error: transaction invalidated with status (MVCC_READ_CONFLICT) - proposal response: <nil>
+FINISH TN07 2026-12-13T18:33:12.511456287Z rc=1
