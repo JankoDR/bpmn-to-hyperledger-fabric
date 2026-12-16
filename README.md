@@ -1,96 +1,73 @@
-# BPMN 2 HyperLedger Smart Contract
+# BPMN to Hyperledger Fabric
 
-## Introduction
+This repository contains a Java generator that reads BPMN 2.0 process diagrams and creates Hyperledger Fabric chaincode project files. You can build and run the generator without installing or starting a Fabric network.
 
-This project is a tool that allows users to convert BPMN 2.0 diagrams into HyperLedger smart contracts.
+## Requirements
 
-## Getting started
+- Java Development Kit (JDK) 17 or newer
+- Apache Maven 3.6 or newer
+- Git, to clone the repository
 
-Project is setup to be used with a Visual Studio Code. The recommended way to get started is to clone the repository and open it in Visual Studio Code. You can also use the built-in terminal in Visual Studio Code to run commands and manage your project.
+Check that Java and Maven are available in your terminal:
 
-Key extensions to install in Visual Studio Code:
-
-- Red Hat BPMN Editor: [redhat.vscode-extension-bpmn-editor](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-extension-bpmn-editor)
-- Java Extension: [Oracle Java](https://marketplace.visualstudio.com/items?itemName=Oracle.oracle-java)
-- Maven Extension: [vscjava.vscode-maven](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-maven)
-- Hyperledger Debugger Extension: [Spydra Hyperledger Fabric Debugger](https://marketplace.visualstudio.com/items?itemName=Spydra.hyperledger-fabric-debugger)
-
-## Prerequisites
-
-### Windows
-
-- Java 17+ (OpenJDK or Oracle JDK)
-- Maven 3.6+
-- Git (optional, for cloning the repository)
-
-Windows installation can be done using package managers like Winget or Chocolatey. Below are the steps to install Java and Maven using these tools.
-
-Install chocolatey: [Chocolatey Install on Windows](https://chocolatey.org/install#individual)
-
-Install Java and Maven, and ensure they are added to your system PATH. You can verify installation by running `java -version` and `mvn -version` in Command Prompt.
-
-Install Java, Maven and Git via Chocolatey:
-
-```ps1
-# Install Git using Chocolatey
-choco install git
-# Install Java using chocolatey
-choco install microsoft-openjdk --version=25.0.2
-# Install Maven using Chocolatey
-choco install maven
-```
-
-## Running the generator
-
-This will generate the smart contracts in the 'generated-contracts' folder. You can then compile and test the generated smart contract with (for example with 'vaja20.bpmn').
-
-First compile the generated smart contract using Maven:
-
-```powershell
-cd generated-contracts/vaja20-chaincode
-mvn clean package
-```
-
-Then test it by simple execution of the main method in the 'App' class. You can do this by running the following command in the terminal:
-
-```powershell
-java -jar target/vaja20-chaincode-1.0.0.jar -i vaja20-chaincode
-```
-
-If there are no class/manifest errors, the generated contract is working correctly. You can then deploy it to a HyperLedger Fabric network and test it with the provided transactions.
-
-## Running the generator v2 within WSL
-
-If you are using Windows Subsystem for Linux (WSL), you can run the generator within WSL. First, ensure you have Java and Maven installed in your WSL environment. You can install them using your distribution's package manager (e.g., `apt` for Ubuntu).
-
-```bash
-sudo apt update
-sudo apt install -y openjdk-21-jdk maven git
-
-# make JAVA_HOME explicit (optional but recommended)
-echo 'export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64' >> ~/.bashrc
-echo 'export PATH=$JAVA_HOME/bin:$PATH' >> ~/.bashrc
-source ~/.bashrc
-
-# verify toolchain
+```text
 java -version
-javac -version
-mvn -v
+mvn -version
 ```
 
-Then, you can run the generator with the following command:
+## Clone, build, and run
+
+The generator is in `bpmn2hyperledgersc-v2.2.1/bpmn-smartc-generator-v2`. The examples in `bpmn2hyperledgersc-v2.2.1/bpmn` include models intended to demonstrate validation errors, so the commands below copy one supported example into a separate input folder.
+
+### Windows (PowerShell)
+
+```powershell
+git clone https://github.com/JankoDR/bpmn-to-hyperledger-fabric.git
+Set-Location bpmn-to-hyperledger-fabric\bpmn2hyperledgersc-v2.2.1\bpmn-smartc-generator-v2
+
+# Compile the generator and run its tests
+mvn clean test
+
+# Generate chaincode from the Ar035 example
+New-Item -ItemType Directory -Force ..\bpmn-run | Out-Null
+Copy-Item ..\bpmn\Ar035.bpmn ..\bpmn-run\
+mvn exec:java "-Dexec.args=--bpmnDir ..\bpmn-run --outDir ..\generated-contracts-run --basePackage org.example.generated.v2"
+```
+
+### Linux or WSL
 
 ```bash
+git clone https://github.com/JankoDR/bpmn-to-hyperledger-fabric.git
+cd bpmn-to-hyperledger-fabric/bpmn2hyperledgersc-v2.2.1/bpmn-smartc-generator-v2
 
-# build the generator
-mvn clean compile
+# Compile the generator and run its tests
+mvn clean test
 
-# this generates the smart contracts in the 'generated-contracts' folder with the base package 'org.example.generated.v2'. You can change the base package as needed.
-mvn exec:java -Dexec.args="--bpmnDir ../bpmn --outDir ../generated-contracts --basePackage org.example.generated.v2"
-
-# this executes the generator with simulation mode, which generates additional code for simulating the contract logic without deploying to HyperLedger Fabric. This is useful for testing and debugging the generated contract logic.
-mvn exec:java -Dexec.args="--bpmnDir ../bpmn --outDir ../generated-contracts --basePackage org.example.generated.v2 --simulate"
+# Generate chaincode from the Ar035 example
+mkdir -p ../bpmn-run
+cp ../bpmn/Ar035.bpmn ../bpmn-run/
+mvn exec:java -Dexec.args="--bpmnDir ../bpmn-run --outDir ../generated-contracts-run --basePackage org.example.generated.v2"
 ```
+
+The generated project will be under `bpmn2hyperledgersc-v2.2.1/generated-contracts-run/`. The `bpmn-run` and output folders are separate from the repository's example files. To use your own BPMN model, copy it into `bpmn-run` instead. The generator processes `.bpmn` files directly inside the input folder and validates them against its [supported BPMN subset](bpmn2hyperledgersc-v2.2.1/bpmn-smartc-generator-v2/README.md#supported-bpmn-subset).
+
+To also run the generator's built-in simulation scenarios, add `--simulate` to the arguments:
+
+```powershell
+mvn exec:java "-Dexec.args=--bpmnDir ..\bpmn-run --outDir ..\generated-contracts-run --basePackage org.example.generated.v2 --simulate"
+```
+
+The generated chaincode project includes its own Gradle wrapper and tests. For example, from that project's directory:
+
+```powershell
+.\gradlew.bat test
+```
+
+On Linux or WSL, run `./gradlew test`.
+
+## Hyperledger Fabric deployment
+
+Running the generator only creates chaincode project files; it does not deploy them. To deploy and exercise a generated contract, you also need a Hyperledger Fabric network and its prerequisites, including Docker. See the [Hyperledger Fabric prerequisites](https://hyperledger-fabric.readthedocs.io/en/latest/prereqs.html) and the [Fabric samples test network guide](https://hyperledger-fabric.readthedocs.io/en/latest/test_network.html) for setup instructions.
 
 ## Deploying the smart contract
 
@@ -140,7 +117,6 @@ Test the generated smart contract `Ar006_log` by following the steps in the scri
 ```bash
 GITROOT=$(git rev-parse --show-toplevel)
 cd $GITROOT/hyperledgerfabric
-```
 
 Test the generated smart contract by running the following scripts in order (example for Ar006.bpmn):
 
@@ -151,18 +127,8 @@ Test the generated smart contract by running the following scripts in order (exa
 ./50-happy-path-Ar006.sh
 ```
 
-You can shutdown the server after testing with the following command:
-
-```bash
-GITROOT=$(git rev-parse --show-toplevel)
-cd $GITROOT/hyperledgerfabric
-./90-stop-server.sh
 ```
 
 ## License
 
-Academia license for academic use only. For commercial use, please contact the authors.
-
-## Project status
-
-Digging into PhD thesis of Janko Hriberšek.
+See [LICENSE](LICENSE). For commercial use, contact the authors.
