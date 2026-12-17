@@ -3,10 +3,10 @@
 cd ~
 cd /mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc
 
-GITROOT="$(git rev-parse --show-toplevel)"
+GITROOT="$(git rev-parse --show-toplevel)/bpmn2hyperledgersc-v2.2.1"
 echo "$GITROOT"
 
-GITROOT="$(git rev-parse --show-toplevel)"
+GITROOT="$(git rev-parse --show-toplevel)/bpmn2hyperledgersc-v2.2.1"
 cd "$GITROOT/hyperledgerfabric/fabric-samples/test-network"
 
 CHAINCODE_NAME="ar007"

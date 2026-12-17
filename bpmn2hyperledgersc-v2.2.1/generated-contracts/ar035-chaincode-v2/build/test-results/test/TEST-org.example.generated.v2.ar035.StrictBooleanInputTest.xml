@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.example.generated.v2.ar035.StrictBooleanInputTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-17T15:53:07.330Z" hostname="V230JH" time="0.082">
+  <properties/>
+  <testcase name="acceptsExplicitBooleanAliases()" classname="org.example.generated.v2.ar035.StrictBooleanInputTest" time="0.001"/>
+  <testcase name="localeDoesNotChangeParsing()" classname="org.example.generated.v2.ar035.StrictBooleanInputTest" time="0.001"/>
+  <testcase name="jsonBooleanAndStringAliasesAreRead()" classname="org.example.generated.v2.ar035.StrictBooleanInputTest" time="0.001"/>
+  <testcase name="rejectsInvalidBlankAndNullValues()" classname="org.example.generated.v2.ar035.StrictBooleanInputTest" time="0.002"/>
+  <testcase name="rejectsInvalidOrMissingBooleanWithoutLedgerWrite()" classname="org.example.generated.v2.ar035.StrictBooleanInputTest" time="0.077"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

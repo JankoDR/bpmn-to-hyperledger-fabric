@@ -2,7 +2,7 @@
 set -eo pipefail
 
 # Locate repository from the script directory.
-GITROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
+GITROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)/bpmn2hyperledgersc-v2.2.1"
 echo "$GITROOT"
 cd "$GITROOT/hyperledgerfabric/fabric-samples/test-network"
 

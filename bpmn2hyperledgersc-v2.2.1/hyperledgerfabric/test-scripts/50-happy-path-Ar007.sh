@@ -4,7 +4,7 @@ set -eo pipefail
 cd ~
 cd /mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc
 
-GITROOT="$(git rev-parse --show-toplevel)"
+GITROOT="$(git rev-parse --show-toplevel)/bpmn2hyperledgersc-v2.2.1"
 echo "$GITROOT"
 
 cd "$GITROOT/hyperledgerfabric/fabric-samples/test-network"

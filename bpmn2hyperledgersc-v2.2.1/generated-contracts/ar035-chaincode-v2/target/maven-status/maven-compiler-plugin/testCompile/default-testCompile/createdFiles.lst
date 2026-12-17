@@ -1,0 +1,5 @@
+org/example/generated/v2/ar035/Ar035ContractReadTest.class
+org/example/generated/v2/ar035/StrictBooleanInputTest.class
+org/example/generated/v2/ar035/ProcessStateSerializationTest.class
+org/example/generated/v2/ar035/Ar035ContractCreationTest.class
+org/example/generated/v2/ar035/Ar035ContractValidationTest.class

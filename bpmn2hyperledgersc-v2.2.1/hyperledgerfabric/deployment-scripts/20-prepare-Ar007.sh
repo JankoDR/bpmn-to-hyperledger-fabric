@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
 CHAINCODE_NAME="ar007"
-GEN_VER="generated-contracts-v2.2.1"
-GITROOT="$(git rev-parse --show-toplevel)"
+GEN_VER="generated-contracts"
+GITROOT="$(git rev-parse --show-toplevel)/bpmn2hyperledgersc-v2.2.1"
 CC_PATH="$GITROOT/${GEN_VER}/${CHAINCODE_NAME}-chaincode-v2"
 
 echo $CC_PATH

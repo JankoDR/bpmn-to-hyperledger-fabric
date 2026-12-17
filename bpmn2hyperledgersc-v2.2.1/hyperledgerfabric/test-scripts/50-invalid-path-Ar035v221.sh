@@ -19,7 +19,7 @@ trap 'rc=$?; printf "FAIL: unexpected error at line %s (exit %s)\n" "$LINENO" "$
 
 PROJECT_ROOT="${PROJECT_ROOT:-/mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc}"
 FABRIC_TEST_NETWORK="${FABRIC_TEST_NETWORK:-$PROJECT_ROOT/hyperledgerfabric/fabric-samples/test-network}"
-CHAINCODE_NAME="${CHAINCODE_NAME:-ar035}"
+CHAINCODE_NAME="ar035
 CHANNEL_NAME="${CHANNEL_NAME:-mychannel}"
 PROCESS_ID="${PROCESS_ID:-${CHAINCODE_NAME}_${TEST_NAME}_$(date +%s%N)_$$}"
 WAIT_TIMEOUT="${WAIT_TIMEOUT:-30s}"

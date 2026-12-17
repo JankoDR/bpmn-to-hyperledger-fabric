@@ -1,24 +1,32 @@
 [0;34mUsing organization 1[0m
 == Ar035 | no-path ==
-Channel: mychannel | Chaincode: ar035 | Process ID: ar035_no-path_1797440173617816415_6065
+Channel: mychannel | Chaincode: ar035 | Process ID: ar035_no-path_1797517025146197841_3392
 == Committed chaincode definition ==
 Committed chaincode definition for chaincode 'ar035' on channel 'mychannel':
 Version: 1.0, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true]
 
 == Step 1: CreateProcess -> TN01 ==
-[34m2026-12-16 17:56:16.562 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [d66e6f01b732f333f6178690d12425dcf8e9e7dae042e824fc1d02df74752e0c] committed with status (VALID) at localhost:9051
-[34m2026-12-16 17:56:16.563 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [d66e6f01b732f333f6178690d12425dcf8e9e7dae042e824fc1d02df74752e0c] committed with status (VALID) at localhost:7051
-[34m2026-12-16 17:56:16.564 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TN01\"],\"processId\":\"ar035_no-path_1797440173617816415_6065\",\"joinArrivals\":{},\"completedTaskIds\":[]}" 
-Observed state: {"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar035_no-path_1797440173617816415_6065","joinArrivals":{},"completedTaskIds":[]}
+[34m2026-12-17 15:17:08.167 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [4f33a3ed7054219354ceeb9daacca138247af91b13af25ff3511a5b0a5b6981c] committed with status (VALID) at localhost:7051
+[34m2026-12-17 15:17:08.167 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [4f33a3ed7054219354ceeb9daacca138247af91b13af25ff3511a5b0a5b6981c] committed with status (VALID) at localhost:9051
+[34m2026-12-17 15:17:08.168 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TN01\"],\"processId\":\"ar035_no-path_1797517025146197841_3392\",\"joinArrivals\":{},\"completedTaskIds\":[]}" 
+Observed state: {"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar035_no-path_1797517025146197841_3392","joinArrivals":{},"completedTaskIds":[]}
 PASS: Process initialized
 Observed IsAtEnd: false
 PASS: IsAtEnd == false
 
 == Step 2: Attempt CompleteActivity TN01, isApproved=false ==
-State before rejection: {"activeNodeIds":["TN01"],"completedTaskIds":[],"ended":false,"joinArrivals":{},"metadata":{},"processId":"ar035_no-path_1797440173617816415_6065"}
-[34m2026-12-16 17:56:20.553 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [61364993c8844791d2aa25bb938875ac0b9678bf7072f96c16b87264a385157d] committed with status (VALID) at localhost:7051
-[34m2026-12-16 17:56:20.555 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [61364993c8844791d2aa25bb938875ac0b9678bf7072f96c16b87264a385157d] committed with status (VALID) at localhost:9051
-[34m2026-12-16 17:56:20.555 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{\"isApproved\":\"false\"},\"activeNodeIds\":[\"TN02\"],\"processId\":\"ar035_no-path_1797440173617816415_6065\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\"]}" 
-State after unexpected success:
-{"ended":false,"metadata":{"isApproved":"false"},"activeNodeIds":["TN02"],"processId":"ar035_no-path_1797440173617816415_6065","joinArrivals":{},"completedTaskIds":["TN01"]}
-FAIL: Transaction was accepted; expected rejection: No route selected at exclusiveGateway GW01
+State before rejection: {"activeNodeIds":["TN01"],"completedTaskIds":[],"ended":false,"joinArrivals":{},"metadata":{},"processId":"ar035_no-path_1797517025146197841_3392"}
+Error: endorsement failure during invoke. response: status:500 message:"No route selected at exclusiveGateway GW01. Provide metadata fields required by conditions." 
+Invoke CLI exit code: 1
+PASS: expected chaincode rejection: No route selected at exclusiveGateway GW01
+State after rejection: {"activeNodeIds":["TN01"],"completedTaskIds":[],"ended":false,"joinArrivals":{},"metadata":{},"processId":"ar035_no-path_1797517025146197841_3392"}
+PASS: committed process state unchanged
+Observed state: {"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar035_no-path_1797517025146197841_3392","joinArrivals":{},"completedTaskIds":[]}
+PASS: TN01 remains active; TN02 is not activated
+Observed IsAtEnd: false
+PASS: IsAtEnd == false
+
+PASS: NO-PATH
+Expected result: Flow_C not selected, TN01 completion rejected
+Invoke attempts: 2 (1 successful, 1 rejected); read-only queries excluded
+Process ID: ar035_no-path_1797517025146197841_3392

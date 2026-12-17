@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
 CHAINCODE_NAME="ar006"
-GITROOT="$(git rev-parse --show-toplevel)"
-GEN_VER="generated-contracts-v2.2.1"
+GEN_VER="generated-contracts"
+GITROOT="$(git rev-parse --show-toplevel)/bpmn2hyperledgersc-v2.2.1"
 TEST_NETWORK_DIR="$GITROOT/hyperledgerfabric/fabric-samples/test-network"
 CHAINCODE_PATH="../../../${GEN_VER}/${CHAINCODE_NAME}-chaincode-v2"
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.example.generated.v2.ar035.Ar035ContractReadTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-17T15:53:07.282Z" hostname="V230JH" time="0.011">
+  <properties/>
+  <testcase name="readsPersistedProcessState()" classname="org.example.generated.v2.ar035.Ar035ContractReadTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
