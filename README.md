@@ -31,7 +31,7 @@ mvn clean test
 # Generate chaincode from the Ar035 example
 New-Item -ItemType Directory -Force ..\bpmn-run | Out-Null
 Copy-Item ..\bpmn\Ar035.bpmn ..\bpmn-run\
-mvn exec:java "-Dexec.args=--bpmnDir ..\bpmn-run --outDir ..\generated-contracts-run --basePackage org.example.generated.v2"
+mvn exec:java "-Dexec.args=--bpmnDir ..\bpmn-run --outDir ..\generated-contracts-v2.2.1-run --basePackage org.example.generated.v2"
 ```
 
 ### Linux or WSL
@@ -46,15 +46,15 @@ mvn clean test
 # Generate chaincode from the Ar035 example
 mkdir -p ../bpmn-run
 cp ../bpmn/Ar035.bpmn ../bpmn-run/
-mvn exec:java -Dexec.args="--bpmnDir ../bpmn-run --outDir ../generated-contracts-run --basePackage org.example.generated.v2"
+mvn exec:java -Dexec.args="--bpmnDir ../bpmn-run --outDir ../generated-contracts-v2.2.1-run --basePackage org.example.generated.v2"
 ```
 
-The generated project will be under `bpmn2hyperledgersc-v2.2.1/generated-contracts-run/`. The `bpmn-run` and output folders are separate from the repository's example files. To use your own BPMN model, copy it into `bpmn-run` instead. The generator processes `.bpmn` files directly inside the input folder and validates them against its [supported BPMN subset](bpmn2hyperledgersc-v2.2.1/bpmn-smartc-generator-v2/README.md#supported-bpmn-subset).
+The generated project will be under `bpmn2hyperledgersc-v2.2.1/generated-contracts-v2.2.1-run/`. The `bpmn-run` and output folders are separate from the repository's example files. To use your own BPMN model, copy it into `bpmn-run` instead. The generator processes `.bpmn` files directly inside the input folder and validates them against its [supported BPMN subset](bpmn2hyperledgersc-v2.2.1/bpmn-smartc-generator-v2/README.md#supported-bpmn-subset).
 
 To also run the generator's built-in simulation scenarios, add `--simulate` to the arguments:
 
 ```powershell
-mvn exec:java "-Dexec.args=--bpmnDir ..\bpmn-run --outDir ..\generated-contracts-run --basePackage org.example.generated.v2 --simulate"
+mvn exec:java "-Dexec.args=--bpmnDir ..\bpmn-run --outDir ..\generated-contracts-v2.2.1-run --basePackage org.example.generated.v2 --simulate"
 ```
 
 The generated chaincode project includes its own Gradle wrapper and tests. For example, from that project's directory:
@@ -91,8 +91,7 @@ Clear any references to cloned git repository in the `fabric-samples` directory,
 
 ```bash
 GITROOT=$(git rev-parse --show-toplevel)
-cd "$GITROOT/hyperledgerfabric"
-source remove-git-references.sh
+cd "$GITROOT/bpmn2hyperledgersc-v2.2.1"
 ```
 
 Start network and channel (using WSL in Windows):
@@ -116,13 +115,13 @@ Test the generated smart contract `Ar006_log` by following the steps in the scri
 
 ```bash
 GITROOT=$(git rev-parse --show-toplevel)
-cd $GITROOT/hyperledgerfabric
+cd $GITROOT/bpmn2hyperledgersc-v2.2.1
 
 Test the generated smart contract by running the following scripts in order (example for Ar006.bpmn):
 
 ```bash
 ./20-prepare-Ar006.sh
-./30-deploy-AR006.sh
+./30-deploy-Ar006.sh
 ./40-verify-Ar006.sh
 ./50-happy-path-Ar006.sh
 ```
