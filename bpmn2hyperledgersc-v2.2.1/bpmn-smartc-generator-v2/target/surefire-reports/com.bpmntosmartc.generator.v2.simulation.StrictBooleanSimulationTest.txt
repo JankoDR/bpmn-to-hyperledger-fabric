@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.bpmntosmartc.generator.v2.simulation.StrictBooleanSimulationTest
 -------------------------------------------------------------------------------
-Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.360 s -- in com.bpmntosmartc.generator.v2.simulation.StrictBooleanSimulationTest
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.364 s -- in com.bpmntosmartc.generator.v2.simulation.StrictBooleanSimulationTest
