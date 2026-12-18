@@ -17,7 +17,7 @@ set -Eeuo pipefail
 
 trap 'rc=$?; printf "FAIL: unexpected error at line %s (exit %s)\n" "$LINENO" "$rc" >&2; exit "$rc"' ERR
 
-PROJECT_ROOT="${PROJECT_ROOT:-/mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc}"
+PROJECT_ROOT="${PROJECT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 FABRIC_TEST_NETWORK="${FABRIC_TEST_NETWORK:-$PROJECT_ROOT/hyperledgerfabric/fabric-samples/test-network}"
 CHAINCODE_NAME="ar035"
 CHANNEL_NAME="${CHANNEL_NAME:-mychannel}"

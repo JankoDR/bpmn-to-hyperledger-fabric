@@ -1,27 +1,27 @@
 [0;34mUsing organization 1[0m
 == Ar035 | invalid-path ==
-Channel: mychannel | Chaincode: ar035 | Process ID: ar035_invalid-path_1797439981445947334_4792
+Channel: mychannel | Chaincode: ar035 | Process ID: ar035_invalid-path_1797584676860948403_4015
 == Committed chaincode definition ==
 Committed chaincode definition for chaincode 'ar035' on channel 'mychannel':
 Version: 1.0, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true]
 
 == Step 1: CreateProcess -> TN01 ==
-[34m2026-12-16 17:53:04.409 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [988be76e661c078c381947a0ff9f65b378545612e6cf501601c35e54d5b89638] committed with status (VALID) at localhost:9051
-[34m2026-12-16 17:53:04.409 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [988be76e661c078c381947a0ff9f65b378545612e6cf501601c35e54d5b89638] committed with status (VALID) at localhost:7051
-[34m2026-12-16 17:53:04.410 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TN01\"],\"processId\":\"ar035_invalid-path_1797439981445947334_4792\",\"joinArrivals\":{},\"completedTaskIds\":[]}" 
-Observed state: {"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar035_invalid-path_1797439981445947334_4792","joinArrivals":{},"completedTaskIds":[]}
+[34m2026-12-18 10:04:39.794 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [3fe7885fb7676f2b18a66dc8099bf3b6fc831f56866abcc65df39c2c474e8bbf] committed with status (VALID) at localhost:9051
+[34m2026-12-18 10:04:39.794 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [3fe7885fb7676f2b18a66dc8099bf3b6fc831f56866abcc65df39c2c474e8bbf] committed with status (VALID) at localhost:7051
+[34m2026-12-18 10:04:39.795 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TN01\"],\"processId\":\"ar035_invalid-path_1797584676860948403_4015\",\"joinArrivals\":{},\"completedTaskIds\":[]}" 
+Observed state: {"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar035_invalid-path_1797584676860948403_4015","joinArrivals":{},"completedTaskIds":[]}
 PASS: Process initialized
 Observed IsAtEnd: false
 PASS: IsAtEnd == false
 
 == Step 2: Attempt premature CompleteActivity TN02 ==
-State before rejection: {"activeNodeIds":["TN01"],"completedTaskIds":[],"ended":false,"joinArrivals":{},"metadata":{},"processId":"ar035_invalid-path_1797439981445947334_4792"}
+State before rejection: {"activeNodeIds":["TN01"],"completedTaskIds":[],"ended":false,"joinArrivals":{},"metadata":{},"processId":"ar035_invalid-path_1797584676860948403_4015"}
 Error: endorsement failure during invoke. response: status:500 message:"Task is not enabled: TN02" 
 Invoke CLI exit code: 1
 PASS: expected chaincode rejection: Task is not enabled: TN02
-State after rejection: {"activeNodeIds":["TN01"],"completedTaskIds":[],"ended":false,"joinArrivals":{},"metadata":{},"processId":"ar035_invalid-path_1797439981445947334_4792"}
+State after rejection: {"activeNodeIds":["TN01"],"completedTaskIds":[],"ended":false,"joinArrivals":{},"metadata":{},"processId":"ar035_invalid-path_1797584676860948403_4015"}
 PASS: committed process state unchanged
-Observed state: {"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar035_invalid-path_1797439981445947334_4792","joinArrivals":{},"completedTaskIds":[]}
+Observed state: {"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar035_invalid-path_1797584676860948403_4015","joinArrivals":{},"completedTaskIds":[]}
 PASS: TN01 remains active; premature completion rejected
 Observed IsAtEnd: false
 PASS: IsAtEnd == false
@@ -29,4 +29,4 @@ PASS: IsAtEnd == false
 PASS: INVALID-PATH
 Expected result: non-active TN02 cannot be completed
 Invoke attempts: 2 (1 successful, 1 rejected); read-only queries excluded
-Process ID: ar035_invalid-path_1797439981445947334_4792
+Process ID: ar035_invalid-path_1797584676860948403_4015
