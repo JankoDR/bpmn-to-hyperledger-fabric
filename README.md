@@ -23,30 +23,34 @@ The generator is in `bpmn2hyperledgersc-v2.2.1/bpmn-smartc-generator-v2`. The ex
 
 ```powershell
 git clone https://github.com/JankoDR/bpmn-to-hyperledger-fabric.git
-Set-Location bpmn-to-hyperledger-fabric\bpmn2hyperledgersc-v2.2.1\bpmn-smartc-generator-v2
+#cd mnt/HPLClone/bpmn-to-hyperledger-fabric/bpmn2hyperledgersc-v2.2.1/bpmn-smartc-generator-v2
+cd bpmn2hyperledgersc-v2.2.1/bpmn-smartc-generator-v2
 
 # Compile the generator and run its tests
 mvn clean test
 
-# Generate chaincode from the Ar035 example
-New-Item -ItemType Directory -Force ..\bpmn-run | Out-Null
-Copy-Item ..\bpmn\Ar035.bpmn ..\bpmn-run\
-mvn exec:java "-Dexec.args=--bpmnDir ..\bpmn-run --outDir ..\generated-contracts-v2.2.1-run --basePackage org.example.generated.v2"
+#Generate chaincode from the Ar009 example
+The ‘archive’ folder contains test .bpmn files. To run the tests, you need to move the .bpmn file into the ‘bpmn’ folder nd images of individual processes in .png format. All  #files # located in the ‘bpmn’ folder will be compiled at once using `mvn exec:java`.
+
+# The bpmn folder already contains a test file, Ar009.bpmn
+
+mvn exec:java -Dexec.args="--bpmnDir ../bpmn --outDir ../generated-contracts-v2.2.1 --basePackage org.example.generated.v2"
 ```
 
 ### Linux or WSL
 
 ```bash
 git clone https://github.com/JankoDR/bpmn-to-hyperledger-fabric.git
-cd bpmn-to-hyperledger-fabric/bpmn2hyperledgersc-v2.2.1/bpmn-smartc-generator-v2
+cd bpmn2hyperledgersc-v2.2.1/bpmn-smartc-generator-v2
 
 # Compile the generator and run its tests
 mvn clean test
 
-# Generate chaincode from the Ar035 example
-mkdir -p ../bpmn-run
-cp ../bpmn/Ar035.bpmn ../bpmn-run/
-mvn exec:java -Dexec.args="--bpmnDir ../bpmn-run --outDir ../generated-contracts-v2.2.1-run --basePackage org.example.generated.v2"
+# Generate chaincode from the Ar009 example
+cp archive/Ar035.bpmn bpmn/.
+
+cd bpmn-smartc-generator-v2
+mvn exec:java -Dexec.args="--bpmnDir ../bpmn --outDir ../generated-contracts-v2.2.1 --basePackage org.example.generated.v2"
 ```
 
 The generated project will be under `bpmn2hyperledgersc-v2.2.1/generated-contracts-v2.2.1-run/`. The `bpmn-run` and output folders are separate from the repository's example files. To use your own BPMN model, copy it into `bpmn-run` instead. The generator processes `.bpmn` files directly inside the input folder and validates them against its [supported BPMN subset](bpmn2hyperledgersc-v2.2.1/bpmn-smartc-generator-v2/README.md#supported-bpmn-subset).
@@ -54,14 +58,15 @@ The generated project will be under `bpmn2hyperledgersc-v2.2.1/generated-contrac
 To also run the generator's built-in simulation scenarios, add `--simulate` to the arguments:
 
 ```powershell
-mvn exec:java "-Dexec.args=--bpmnDir ..\bpmn-run --outDir ..\generated-contracts-v2.2.1-run --basePackage org.example.generated.v2 --simulate"
+mvn exec:java -Dexec.args="--bpmnDir ../bpmn --outDir ../generated-contracts-v2.2.1 --basePackage org.example.generated.v2
+--simulate"
 ```
 
 The generated chaincode project includes its own Gradle wrapper and tests. For example, from that project's directory:
 
 ```powershell
 .\gradlew.bat test
-```
+
 
 On Linux or WSL, run `./gradlew test`.
 
@@ -89,6 +94,56 @@ It also downloads the latest Fabric images, which may take a while.
 
 Clear any references to cloned git repository in the `fabric-samples` directory, which may cause issues with the generator:
 
+### Directory layout
+
+All paths below are relative to `bpmn2hyperledgersc-v2.2.1/`:
+
+- `generated-contracts/` – generated chaincode projects (ar006, ar007, ar009, ar035)
+- `hyperledgerfabric/fabric-samples/` – Fabric samples and binaries (install here)
+- `hyperledgerfabric/deployment-scripts/` – 20-prepare, 30-deploy, 40-verify
+- `hyperledgerfabric/test-scripts/` – 50-* scenario scripts
+- `experiments/<model>/execution-logs/` – Fabric outputs reported in the paper
+- `experiments/concurrent-logs/` – per-worker outputs of the concurrent Ar009 run
+- `regression-tests/` – Ar035 regression (sole conditioned flow) results
+ 
+Tested with Hyperledger Fabric v2.5.16 (test-network, WSL2 Ubuntu).
+
+No path settings are required; scripts locate the archive root automatically.
+
+### Start the network
+
+```bash
+ROOT="$(git rev-parse --show-toplevel)/bpmn2hyperledgersc-v2.2.1"
+cd "$ROOT/hyperledgerfabric/fabric-samples/test-network"
+
+./network.sh up createChannel -ca
+...
+
+### Deploy and test a model (example: Ar006)
+
+```bash
+
+cd "$ROOT/hyperledgerfabric"
+
+./deployment-scripts/20-prepare-Ar006.sh
+./deployment-scripts/30-deploy-Ar006.sh
+./deployment-scripts/40-verify-Ar006.sh
+./test-scripts/50-happy-path-Ar006.sh
+
+```
+
+Run the scripts in the order 20 → 30 → 40 → 50. Each model must be
+
+deployed before its 50-* scenarios are run.
+
+### Shut down the network
+
+```bash
+
+cd "$ROOT/hyperledgerfabric/fabric-samples/test-network"
+
+./network.sh down
+
 ```bash
 GITROOT=$(git rev-parse --show-toplevel)
 cd "$GITROOT/bpmn2hyperledgersc-v2.2.1"
@@ -103,7 +158,6 @@ cd $GITROOT/hyperledgerfabric/fabric-samples/test-network
 ```
 
 Shutdown network:
-
 ```bash
 cd $GITROOT/hyperledgerfabric/fabric-samples/test-network
 ./network.sh down
@@ -111,7 +165,7 @@ cd $GITROOT/hyperledgerfabric/fabric-samples/test-network
 
 ## Test smart contract Ar006_log
 
-Test the generated smart contract `Ar006_log` by following the steps in the scripts in the `hyperledgerfabric` directory. You can run them one by one to see the deployment and testing process.
+#Test the generated smart contract `Ar006_log` by following the steps in the scripts in the `hyperledgerfabric` directory. You can run them one by one to see the deployment and testing process.
 
 ```bash
 GITROOT=$(git rev-parse --show-toplevel)
@@ -124,8 +178,6 @@ Test the generated smart contract by running the following scripts in order (exa
 ./30-deploy-Ar006.sh
 ./40-verify-Ar006.sh
 ./50-happy-path-Ar006.sh
-```
-
 ```
 
 ## License
