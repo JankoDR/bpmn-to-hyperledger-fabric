@@ -5,10 +5,7 @@ set -eo pipefail
 # Selected path: TN01 -> GWE03 -> (TN03, TN06, TN07)
 #                -> GWE04 -> GW02 -> GWE05A -> TN04 -> End01.
 
-cd ~
-cd /mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc
-
-GITROOT="$(git rev-parse --show-toplevel)/bpmn2hyperledgersc-v2.2.1"
+GITROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 echo "$GITROOT"
 
 cd "$GITROOT/hyperledgerfabric/fabric-samples/test-network"
