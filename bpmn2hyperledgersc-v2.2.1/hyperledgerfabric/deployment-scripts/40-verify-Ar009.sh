@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 
-GITROOT="$(git rev-parse --show-toplevel)/bpmn2hyperledgersc-v2.2.1"
+GITROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 echo "$GITROOT"
 
-GITROOT="$(git rev-parse --show-toplevel)/bpmn2hyperledgersc-v2.2.1"
+GITROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$GITROOT/hyperledgerfabric/fabric-samples/test-network"
 
 CHAINCODE_NAME="ar009"

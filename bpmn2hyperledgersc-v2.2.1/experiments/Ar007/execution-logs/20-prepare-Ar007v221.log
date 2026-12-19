@@ -1,4 +1,4 @@
-/mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc/generated-contracts-v2.2.1/ar007-chaincode-v2
+/home/janko/bpmn-to-hyperledger-fabric/bpmn2hyperledgersc-v2.2.1/generated-contracts/ar007-chaincode-v2
 > Task :clean
 > Task :compileJava
 > Task :processResources NO-SOURCE
@@ -7,5 +7,5 @@
 > Task :startScripts
 > Task :installDist
 
-BUILD SUCCESSFUL in 6s
+BUILD SUCCESSFUL in 1s
 5 actionable tasks: 5 executed
