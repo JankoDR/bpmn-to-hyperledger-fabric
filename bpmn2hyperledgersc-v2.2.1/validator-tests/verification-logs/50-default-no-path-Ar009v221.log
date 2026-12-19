@@ -1,22 +1,22 @@
-/mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc
+/home/janko/bpmn-to-hyperledger-fabric/bpmn2hyperledgersc-v2.2.1
 [0;34mUsing organization 1[0m
-== verify default no path for ar009_default_no_1796507190 ==
-[34m2026-12-05 22:46:32.484 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [7e0b82a2bb7b01be269d85603e9109d3981eb4ba3210fde94582a591aa913dec] committed with status (VALID) at localhost:9051
-[34m2026-12-05 22:46:32.484 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [7e0b82a2bb7b01be269d85603e9109d3981eb4ba3210fde94582a591aa913dec] committed with status (VALID) at localhost:7051
-[34m2026-12-05 22:46:32.485 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TN01\"],\"processId\":\"ar009_default_no_1796507190\",\"joinArrivals\":{},\"completedTaskIds\":[]}" 
+== verify default no path for ar009_default_no_1797696547 ==
+[34m2026-12-19 17:09:09.907 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [0516cc65e1c0b78b9b9abafc4bf925f02f57a14b0a7dc2633ca5457e996cba4b] committed with status (VALID) at localhost:7051
+[34m2026-12-19 17:09:09.907 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [0516cc65e1c0b78b9b9abafc4bf925f02f57a14b0a7dc2633ca5457e996cba4b] committed with status (VALID) at localhost:9051
+[34m2026-12-19 17:09:09.907 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TN01\"],\"processId\":\"ar009_default_no_1797696547\",\"joinArrivals\":{},\"completedTaskIds\":[]}" 
 PASS: enabled activities = ['TN01']
-{"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar009_default_no_1796507190","joinArrivals":{},"completedTaskIds":[]}
-[34m2026-12-05 22:46:35.593 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [156d004f900ab09edfcb120bd6a8eee19557e0df23032e7de11faa3cb29910e6] committed with status (VALID) at localhost:7051
-[34m2026-12-05 22:46:35.593 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [156d004f900ab09edfcb120bd6a8eee19557e0df23032e7de11faa3cb29910e6] committed with status (VALID) at localhost:9051
-[34m2026-12-05 22:46:35.594 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{\"isYes\":\"false\",\"isLarger\":\"false\",\"isSmaller\":\"false\"},\"activeNodeIds\":[\"TN05\"],\"processId\":\"ar009_default_no_1796507190\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\"]}" 
+{"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar009_default_no_1797696547","joinArrivals":{},"completedTaskIds":[]}
+[34m2026-12-19 17:09:12.166 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [32d0178cba2344d9d931aae6fde5c6af76d368a200d03ea7d93edb361662b7ab] committed with status (VALID) at localhost:7051
+[34m2026-12-19 17:09:12.166 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [32d0178cba2344d9d931aae6fde5c6af76d368a200d03ea7d93edb361662b7ab] committed with status (VALID) at localhost:9051
+[34m2026-12-19 17:09:12.166 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{\"isYes\":\"false\",\"isLarger\":\"false\",\"isSmaller\":\"false\"},\"activeNodeIds\":[\"TN05\"],\"processId\":\"ar009_default_no_1797696547\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\"]}" 
 PASS: enabled activities = ['TN05']
-{"ended":false,"metadata":{"isYes":"false","isLarger":"false","isSmaller":"false"},"activeNodeIds":["TN05"],"processId":"ar009_default_no_1796507190","joinArrivals":{},"completedTaskIds":["TN01"]}
-[34m2026-12-05 22:46:38.654 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [a9e5c0499e2444b7c13a44b63f5d4f86d3704b7a33d19e3560c1aabf64c6bedf] committed with status (VALID) at localhost:7051
-[34m2026-12-05 22:46:38.654 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [a9e5c0499e2444b7c13a44b63f5d4f86d3704b7a33d19e3560c1aabf64c6bedf] committed with status (VALID) at localhost:9051
-[34m2026-12-05 22:46:38.654 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":true,\"metadata\":{\"isYes\":\"false\",\"isLarger\":\"false\",\"isSmaller\":\"false\"},\"activeNodeIds\":[\"End01\"],\"processId\":\"ar009_default_no_1796507190\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\",\"TN05\"]}" 
+{"ended":false,"metadata":{"isYes":"false","isLarger":"false","isSmaller":"false"},"activeNodeIds":["TN05"],"processId":"ar009_default_no_1797696547","joinArrivals":{},"completedTaskIds":["TN01"]}
+[34m2026-12-19 17:09:14.432 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [df4210e64872b4e0ef05fe22f12572773e2c1c91e7b18dea19ba1f07fa8218ab] committed with status (VALID) at localhost:7051
+[34m2026-12-19 17:09:14.432 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [df4210e64872b4e0ef05fe22f12572773e2c1c91e7b18dea19ba1f07fa8218ab] committed with status (VALID) at localhost:9051
+[34m2026-12-19 17:09:14.433 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":true,\"metadata\":{\"isYes\":\"false\",\"isLarger\":\"false\",\"isSmaller\":\"false\"},\"activeNodeIds\":[\"End01\"],\"processId\":\"ar009_default_no_1797696547\",\"joinArrivals\":{},\"completedTaskIds\":[\"TN01\",\"TN05\"]}" 
 PASS: enabled activities = []
 == final process state ==
-{"ended":true,"metadata":{"isYes":"false","isLarger":"false","isSmaller":"false"},"activeNodeIds":["End01"],"processId":"ar009_default_no_1796507190","joinArrivals":{},"completedTaskIds":["TN01","TN05"]}
+{"ended":true,"metadata":{"isYes":"false","isLarger":"false","isSmaller":"false"},"activeNodeIds":["End01"],"processId":"ar009_default_no_1797696547","joinArrivals":{},"completedTaskIds":["TN01","TN05"]}
 == is process at end? ==
 true
-PASS: Ar009 default no path completed (ar009_default_no_1796507190).
+PASS: Ar009 default no path completed (ar009_default_no_1797696547).

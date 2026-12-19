@@ -1,4 +1,5 @@
-/mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc/generated-contracts-v2.2.1/ar006-chaincode-v2
+/home/janko/bpmn-to-hyperledger-fabric/bpmn2hyperledgersc-v2.2.1/generated-contracts/ar006-chaincode-v2
+Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :clean
 > Task :compileJava
 > Task :processResources NO-SOURCE
@@ -7,5 +8,5 @@
 > Task :startScripts
 > Task :installDist
 
-BUILD SUCCESSFUL in 5s
+BUILD SUCCESSFUL in 8s
 5 actionable tasks: 5 executed

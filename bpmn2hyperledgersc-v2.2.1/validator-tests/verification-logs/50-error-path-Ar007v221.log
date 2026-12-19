@@ -1,14 +1,14 @@
-/mnt/d/Janko/000_DR_vol2/DRnaloga/Program/bpmn2hyperledgersc
+/home/janko/bpmn-to-hyperledger-fabric/bpmn2hyperledgersc-v2.2.1
 [0;34mUsing organization 1[0m
-== verify one invalid input for ar007_error_1796505853 ==
-[34m2026-12-05 22:24:15.941 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [2cf180bf5df11fd6cf4b6e3df16ae880199af3cb242e5e2f3ff02834515d535f] committed with status (VALID) at localhost:9051
-[34m2026-12-05 22:24:15.941 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [2cf180bf5df11fd6cf4b6e3df16ae880199af3cb242e5e2f3ff02834515d535f] committed with status (VALID) at localhost:7051
-[34m2026-12-05 22:24:15.943 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TN01\"],\"processId\":\"ar007_error_1796505853\",\"joinArrivals\":{},\"completedTaskIds\":[]}" 
+== verify one invalid input for ar007_error_1797696056 ==
+[34m2026-12-19 17:00:58.679 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [d4827595e6e53b6a91b03bc33249edee6ebffc1c2c3c884f591bb5e8bf13d169] committed with status (VALID) at localhost:9051
+[34m2026-12-19 17:00:58.681 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [d4827595e6e53b6a91b03bc33249edee6ebffc1c2c3c884f591bb5e8bf13d169] committed with status (VALID) at localhost:7051
+[34m2026-12-19 17:00:58.682 CET 0003 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"{\"ended\":false,\"metadata\":{},\"activeNodeIds\":[\"TN01\"],\"processId\":\"ar007_error_1797696056\",\"joinArrivals\":{},\"completedTaskIds\":[]}" 
 == state before invalid transaction ==
-{"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar007_error_1796505853","joinArrivals":{},"completedTaskIds":[]}
+{"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar007_error_1797696056","joinArrivals":{},"completedTaskIds":[]}
 Error: endorsement failure during invoke. response: status:500 message:"Invalid Boolean value for isYes: INVALID" 
 == state after invalid transaction ==
-{"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar007_error_1796505853","joinArrivals":{},"completedTaskIds":[]}
+{"ended":false,"metadata":{},"activeNodeIds":["TN01"],"processId":"ar007_error_1797696056","joinArrivals":{},"completedTaskIds":[]}
 == is process at end? ==
 false
 PASS: invalid input rejected and process state unchanged.
