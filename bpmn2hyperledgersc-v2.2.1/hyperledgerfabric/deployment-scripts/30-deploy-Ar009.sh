@@ -2,7 +2,7 @@
 
 CHAINCODE_NAME="ar009"
 GEN_VER="generated-contracts"
-GITROOT="$(git rev-parse --show-toplevel)/bpmn2hyperledgersc-v2.2.1"
+GITROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 TEST_NETWORK_DIR="$GITROOT/hyperledgerfabric/fabric-samples/test-network"
 CHAINCODE_PATH="../../../${GEN_VER}/${CHAINCODE_NAME}-chaincode-v2"
 

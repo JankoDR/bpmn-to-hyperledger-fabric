@@ -2,7 +2,7 @@
 
 CHAINCODE_NAME="ar007"
 GEN_VER="generated-contracts"
-GITROOT="$(git rev-parse --show-toplevel)/bpmn2hyperledgersc-v2.2.1"
+GITROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 CC_PATH="$GITROOT/${GEN_VER}/${CHAINCODE_NAME}-chaincode-v2"
 
 echo $CC_PATH
