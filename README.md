@@ -128,8 +128,8 @@ Key results:
 - **Concurrent run with MVCC conflicts and retries (Ar009):** `experiments/Ar009/execution-logs/50-concurrent-path-Ar009v221.log`, with per-worker outputs in `experiments/concurrent-logs/`
 - **Sole conditioned outgoing flow evaluating to false (Ar035):** `experiments/Ar035/execution-logs/50-no-path-Ar035v221.log`. The transaction is rejected with `No route selected at exclusiveGateway GW01` and the process state is unchanged.
 
-```
-
+Concurrent execution experiment
+The concurrent execution results reported in the article correspond to process instance ar009_concurrent_1797696596935320048. The associated execution evidence is available in experiments/concurrent-logs/ar009_concurrent_1797696596935320048/.
 
 ## License
 
